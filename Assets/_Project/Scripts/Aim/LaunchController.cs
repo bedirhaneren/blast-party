@@ -1,0 +1,33 @@
+using UnityEngine;
+
+namespace Game.Gameplay
+{
+    public class LaunchController : MonoBehaviour
+    {
+        [SerializeField] Transform launchPoint;
+        [SerializeField] GameObject projectilePrefab;
+        [SerializeField] TrajectoryLineRenderer trajectoryLineRenderer;
+
+        [SerializeField] float shotSpeed = 270f;
+        [SerializeField] float gravityScale = 0.15f;
+        [SerializeField] float groundY = 0f;
+
+        readonly TrajectoryPredictor predictor = new TrajectoryPredictor();
+
+        public void Launch(Vector3 direction)
+        {
+            var velocity = direction.normalized * shotSpeed;
+
+            var projectile = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
+            var rb = projectile.GetComponent<Rigidbody>();
+            rb.linearVelocity = velocity;
+
+            var proj = projectile.GetComponent<Projectile>();
+            if (proj != null)
+                proj.GravityScale = gravityScale;
+
+            var points = predictor.Predict(launchPoint.position, velocity, Physics.gravity * gravityScale, groundY);
+            trajectoryLineRenderer.Show(points);
+        }
+    }
+}
