@@ -1,21 +1,44 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Game.Gameplay
 {
     public class LevelManager : MonoBehaviour
     {
+        [SerializeField] LevelLoader levelLoader;
+        [SerializeField] ShotCounter shotCounter;
+        [SerializeField] AimInputController aimInputController;
+        [SerializeField] float loseCheckDelay = 2.5f;
+
+        public event Action<int> OnLevelWon;
+        public event Action OnLevelLost;
+
         bool levelEnded;
 
         void Start()
         {
             if (TargetRegistry.Instance != null)
                 TargetRegistry.Instance.OnRemainingChanged += CheckWinCondition;
+
+            if (shotCounter != null)
+                shotCounter.OnShotsExhausted += HandleShotsExhausted;
         }
 
         void OnDestroy()
         {
             if (TargetRegistry.Instance != null)
                 TargetRegistry.Instance.OnRemainingChanged -= CheckWinCondition;
+
+            if (shotCounter != null)
+                shotCounter.OnShotsExhausted -= HandleShotsExhausted;
+        }
+
+        public void ResetForNewLevel()
+        {
+            levelEnded = false;
+            if (aimInputController != null)
+                aimInputController.enabled = true;
         }
 
         void CheckWinCondition()
@@ -26,9 +49,43 @@ namespace Game.Gameplay
 
             if (TargetRegistry.Instance.RemainingCount == 0)
             {
-                levelEnded = true;
-                Debug.Log("[LevelManager] Level Won - all targets cleared.");
+                int remaining = shotCounter != null ? shotCounter.RemainingShots : 0;
+                int stars = 0;
+                if (levelLoader != null && levelLoader.CurrentLevel != null)
+                    stars = StarScoreCalculator.Calculate(remaining, levelLoader.CurrentLevel.starThresholds);
+
+                Debug.Log($"[LevelManager] Level Won - {stars} star(s), {remaining} shot(s) remaining.");
+                EndLevel();
+                OnLevelWon?.Invoke(stars);
             }
+        }
+
+        void HandleShotsExhausted()
+        {
+            StartCoroutine(DelayedLoseCheck());
+        }
+
+        IEnumerator DelayedLoseCheck()
+        {
+            yield return new WaitForSeconds(loseCheckDelay);
+
+            if (levelEnded) yield break;
+            if (TargetRegistry.Instance == null) yield break;
+
+            if (TargetRegistry.Instance.RemainingCount > 0)
+            {
+                Debug.Log("[LevelManager] Level Lost - out of shots with targets remaining.");
+                EndLevel();
+                OnLevelLost?.Invoke();
+            }
+        }
+
+        void EndLevel()
+        {
+            levelEnded = true;
+
+            if (aimInputController != null)
+                aimInputController.enabled = false;
         }
     }
 }

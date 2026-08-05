@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Game.Gameplay
@@ -11,6 +12,8 @@ namespace Game.Gameplay
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
         [SerializeField] float groundY = 0f;
+
+        public event Action OnLaunched;
 
         readonly TrajectoryPredictor predictor = new TrajectoryPredictor();
 
@@ -28,6 +31,8 @@ namespace Game.Gameplay
 
             var points = predictor.Predict(launchPoint.position, velocity, Physics.gravity * gravityScale, groundY);
             trajectoryLineRenderer.Show(points);
+
+            OnLaunched?.Invoke();
         }
     }
 }
