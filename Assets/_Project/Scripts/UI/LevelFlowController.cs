@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using Game.Core;
 using Game.Gameplay;
@@ -10,6 +11,8 @@ namespace Game.UI
         [SerializeField] LevelManager levelManager;
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] LevelResultPopup resultPopup;
+        [SerializeField] PowerUpUnlockPopup powerUpUnlockPopup;
+        [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] LevelDataSO[] allLevels;
 
         void OnEnable()
@@ -28,6 +31,8 @@ namespace Game.UI
         {
             var currentLevel = levelLoader.CurrentLevel;
             var progression = ServiceLocator.Get<ProgressionManager>();
+
+            bool wasAlreadyCompleted = progression.IsCompleted(currentLevel.levelId);
             progression.ReportLevelComplete(currentLevel.levelId, stars);
 
             var economy = ServiceLocator.Get<EconomyManager>();
@@ -35,6 +40,13 @@ namespace Game.UI
 
             bool hasNext = Array.Exists(allLevels, l => l.levelId == currentLevel.levelId + 1);
             resultPopup.ShowWon(stars, coinsEarned, hasNext);
+
+            if (!wasAlreadyCompleted && powerUpManager != null && powerUpUnlockPopup != null)
+            {
+                var newlyUnlocked = powerUpManager.AllPowerUps.FirstOrDefault(p => p.unlockLevelId == currentLevel.levelId);
+                if (newlyUnlocked != null)
+                    powerUpUnlockPopup.Show(newlyUnlocked.displayName);
+            }
         }
 
         void HandleLost()
@@ -50,6 +62,7 @@ namespace Game.UI
 
             resultPopup.Hide();
             levelManager.ResetForNewLevel();
+            if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(next);
         }
 
@@ -58,6 +71,7 @@ namespace Game.UI
             var current = levelLoader.CurrentLevel;
             resultPopup.Hide();
             levelManager.ResetForNewLevel();
+            if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(current);
         }
 

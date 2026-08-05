@@ -23,7 +23,7 @@ namespace Game.Gameplay
             if (!saveSystem.TryLoad(SaveKey, out LevelProgressData data) || data == null)
             {
                 data = new LevelProgressData();
-                data.levels.Add(new LevelProgressEntry { levelId = FirstLevelId, unlocked = true, bestStars = 0 });
+                data.levels.Add(new LevelProgressEntry { levelId = FirstLevelId, unlocked = true, completed = false, bestStars = 0 });
             }
             Data = data;
         }
@@ -36,6 +36,11 @@ namespace Game.Gameplay
         public bool IsUnlocked(int levelId)
         {
             return Data.levels.Any(l => l.levelId == levelId && l.unlocked);
+        }
+
+        public bool IsCompleted(int levelId)
+        {
+            return Data.levels.Any(l => l.levelId == levelId && l.completed);
         }
 
         public int GetBestStars(int levelId)
@@ -54,11 +59,12 @@ namespace Game.Gameplay
             }
 
             entry.unlocked = true;
+            entry.completed = true;
             entry.bestStars = Mathf.Max(entry.bestStars, stars);
 
             int nextId = levelId + 1;
             if (!Data.levels.Any(l => l.levelId == nextId))
-                Data.levels.Add(new LevelProgressEntry { levelId = nextId, unlocked = true, bestStars = 0 });
+                Data.levels.Add(new LevelProgressEntry { levelId = nextId, unlocked = true, completed = false, bestStars = 0 });
 
             Save();
         }

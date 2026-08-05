@@ -8,6 +8,7 @@ namespace Game.Gameplay
         [SerializeField] Transform launchPoint;
         [SerializeField] GameObject projectilePrefab;
         [SerializeField] TrajectoryLineRenderer trajectoryLineRenderer;
+        [SerializeField] PowerUpManager powerUpManager;
 
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
@@ -21,7 +22,11 @@ namespace Game.Gameplay
         {
             var velocity = direction.normalized * shotSpeed;
 
-            var projectile = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
+            GameObject prefabToUse = projectilePrefab;
+            if (powerUpManager != null)
+                prefabToUse = powerUpManager.ConsumeSelectedProjectile(projectilePrefab);
+
+            var projectile = Instantiate(prefabToUse, launchPoint.position, Quaternion.identity);
             var rb = projectile.GetComponent<Rigidbody>();
             rb.linearVelocity = velocity;
 

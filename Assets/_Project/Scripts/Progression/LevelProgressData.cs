@@ -8,6 +8,7 @@ namespace Game.Gameplay
     {
         public int levelId;
         public bool unlocked;
+        public bool completed;
         public int bestStars;
     }
 
