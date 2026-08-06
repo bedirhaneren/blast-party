@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8573452438866830705}
   - component: {fileID: 5066103061001054961}
   - component: {fileID: 6735854945623053821}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PF_TargetSmall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

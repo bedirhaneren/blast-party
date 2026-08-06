@@ -155,6 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 902a66af0174db547a49d41660dec853, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.Projectile
+  movementMode: 0
   lifetime: 8
   gravityScale: 0.15
   impactSfxThreshold: 3

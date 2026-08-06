@@ -6,9 +6,22 @@ namespace Game.Gameplay
     [RequireComponent(typeof(Rigidbody))]
     public class Projectile : MonoBehaviour
     {
+        public enum MovementMode
+        {
+            Straight,
+            Arc
+        }
+
+        [SerializeField] MovementMode movementMode = MovementMode.Straight;
         [SerializeField] float lifetime = 8f;
         [SerializeField] float gravityScale = 0.15f;
         [SerializeField] float impactSfxThreshold = 3f;
+
+        public MovementMode Mode
+        {
+            get => movementMode;
+            set => movementMode = value;
+        }
 
         public float GravityScale
         {
@@ -31,7 +44,8 @@ namespace Game.Gameplay
 
         void FixedUpdate()
         {
-            rb.AddForce(Physics.gravity * gravityScale, ForceMode.Acceleration);
+            if (movementMode == MovementMode.Arc)
+                rb.AddForce(Physics.gravity * gravityScale, ForceMode.Acceleration);
         }
 
         void OnCollisionEnter(Collision collision)
