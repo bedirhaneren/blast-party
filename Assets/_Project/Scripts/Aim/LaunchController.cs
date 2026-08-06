@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Game.Core;
 
 namespace Game.Gameplay
 {
@@ -36,6 +37,9 @@ namespace Game.Gameplay
 
             var points = predictor.Predict(launchPoint.position, velocity, Physics.gravity * gravityScale, groundY);
             trajectoryLineRenderer.Show(points);
+
+            if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                audio.PlayLaunch();
 
             OnLaunched?.Invoke();
         }

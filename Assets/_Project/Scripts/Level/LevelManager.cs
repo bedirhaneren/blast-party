@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Game.Core;
 
 namespace Game.Gameplay
 {
@@ -56,6 +57,8 @@ namespace Game.Gameplay
 
                 Debug.Log($"[LevelManager] Level Won - {stars} star(s), {remaining} shot(s) remaining.");
                 EndLevel();
+                if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                    audio.PlayLevelWon();
                 OnLevelWon?.Invoke(stars);
             }
         }
@@ -76,6 +79,8 @@ namespace Game.Gameplay
             {
                 Debug.Log("[LevelManager] Level Lost - out of shots with targets remaining.");
                 EndLevel();
+                if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                    audio.PlayLevelLost();
                 OnLevelLost?.Invoke();
             }
         }

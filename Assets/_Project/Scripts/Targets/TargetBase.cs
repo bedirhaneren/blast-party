@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Game.Core;
 
 namespace Game.Gameplay
 {
@@ -26,6 +27,10 @@ namespace Game.Gameplay
         {
             if (IsCleared) return;
             IsCleared = true;
+
+            if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                audio.PlayTargetCleared();
+
             OnCleared?.Invoke(this);
             StartCoroutine(ShrinkAndDestroy());
         }

@@ -3,12 +3,19 @@ using Game.Core;
 
 namespace Game.UI
 {
-    // Temporary placeholder for testing - full main menu design belongs to a later phase.
     public class MainMenuController : MonoBehaviour
     {
+        [SerializeField] SettingsController settingsController;
+
         public void OnPlayPressed()
         {
             GameManager.Instance.GoToLevelSelect();
+        }
+
+        public void OnSettingsPressed()
+        {
+            if (settingsController != null)
+                settingsController.Show();
         }
     }
 }

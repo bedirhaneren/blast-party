@@ -64,6 +64,9 @@ namespace Game.Gameplay
             if (remainingCharges.ContainsKey(SelectedPowerUp.powerUpId))
                 remainingCharges[SelectedPowerUp.powerUpId] = Mathf.Max(0, remainingCharges[SelectedPowerUp.powerUpId] - 1);
 
+            if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                audio.PlayPowerUpUse();
+
             SelectedPowerUp = null;
             return prefab != null ? prefab : defaultProjectile;
         }

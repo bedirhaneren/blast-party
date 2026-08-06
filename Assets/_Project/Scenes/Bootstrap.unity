@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 1142680872}
   - component: {fileID: 1142680875}
   - component: {fileID: 1142680874}
+  - component: {fileID: 1142680876}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -190,6 +191,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6bb5ada1dcd95b4e939692374a21923, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.ProgressionManager
+--- !u!114 &1142680876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142680871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db5ec27f75853e40b9179bab3bfd386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.AudioManager
+  library: {fileID: 11400000, guid: b9209adc20016304693c8c0593659a68, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
