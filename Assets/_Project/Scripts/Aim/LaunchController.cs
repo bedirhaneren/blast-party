@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using Game.Core;
 
@@ -10,6 +11,7 @@ namespace Game.Gameplay
         [SerializeField] GameObject projectilePrefab;
         [SerializeField] TrajectoryLineRenderer trajectoryLineRenderer;
         [SerializeField] PowerUpManager powerUpManager;
+        [SerializeField] GameObject loadedBallVisual;
 
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
@@ -41,7 +43,20 @@ namespace Game.Gameplay
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
                 audio.PlayLaunch();
 
+            if (loadedBallVisual != null)
+            {
+                loadedBallVisual.SetActive(false);
+                StartCoroutine(RestoreLoadedBallNextFrame());
+            }
+
             OnLaunched?.Invoke();
+        }
+
+        IEnumerator RestoreLoadedBallNextFrame()
+        {
+            yield return null;
+            if (loadedBallVisual != null)
+                loadedBallVisual.SetActive(true);
         }
     }
 }
