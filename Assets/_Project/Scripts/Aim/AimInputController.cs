@@ -11,6 +11,7 @@ namespace Game.Gameplay
         [SerializeField] Camera aimCamera;
         [SerializeField] LayerMask tapTargetMask;
         [SerializeField] float maxRayDistance = 100f;
+        [SerializeField, Min(1f)] private float missTargetDistance = 75f;
 
         [Header("Fallback (off by default)")]
         [SerializeField] bool allowPlaneFallback = false;
@@ -42,19 +43,26 @@ namespace Game.Gameplay
             if (shotCounter.RemainingShots <= 0) return;
 
             var ray = resolvedCamera.ScreenPointToRay(screenPos);
+            Vector3 targetPoint;
 
             if (Physics.Raycast(ray, out var hit, maxRayDistance, tapTargetMask, QueryTriggerInteraction.Ignore))
             {
-                launchController.LaunchAt(hit.point);
-                return;
+                targetPoint = hit.point;
             }
-
-            if (allowPlaneFallback)
+            else if (allowPlaneFallback)
             {
                 var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
                 if (plane.Raycast(ray, out float enter))
-                    launchController.LaunchAt(ray.GetPoint(enter));
+                    targetPoint = ray.GetPoint(enter);
+                else
+                    targetPoint = ray.GetPoint(missTargetDistance);
             }
+            else
+            {
+                targetPoint = ray.GetPoint(missTargetDistance);
+            }
+
+            launchController.LaunchAt(targetPoint);
         }
 
         static bool TryGetPrimaryPress(out Vector2 screenPosition, out int pointerId)

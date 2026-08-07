@@ -14,12 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
   levelId: 1
   levelName: Level 1
-  shotLimit: 5
-  starThresholds: 010000000200000003000000
+  shotLimit: 6
+  starThresholds: 000000000200000004000000
   targetPlacements:
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
-    position: {x: -1, y: 1.3, z: 4}
+    position: {x: -1.2, y: 1.181, z: 4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
-    position: {x: 0, y: 1.3, z: 4}
+    position: {x: 0, y: 1.181, z: 4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
-    position: {x: 1, y: 1.3, z: 4}
+    position: {x: 1.2, y: 1.181, z: 4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.2, y: 1.561, z: 4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.561, z: 4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.2, y: 1.561, z: 4}

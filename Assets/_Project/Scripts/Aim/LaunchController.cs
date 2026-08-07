@@ -13,13 +13,16 @@ namespace Game.Gameplay
         [SerializeField] TrajectoryLineRenderer trajectoryLineRenderer;
         [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] GameObject loadedBallVisual;
+        [SerializeField] ShotCounter shotCounter;
 
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
+        [SerializeField, Range(-45f, 0f)] private float minimumVerticalAngle = -5f;
 
         public event Action OnLaunched;
 
         readonly HashSet<string> loggedLaunchErrors = new HashSet<string>();
+        bool loggedMissingShotCounter;
 
         public Transform LaunchPoint => launchPoint;
 
@@ -32,8 +35,8 @@ namespace Game.Gameplay
                 return;
             }
 
-            var direction = targetPoint - launchPoint.position;
-            if (direction.sqrMagnitude <= 0.000001f)
+            var rawDirection = targetPoint - launchPoint.position;
+            if (rawDirection.sqrMagnitude <= 0.000001f)
             {
                 LogLaunchErrorOnce("direction", "Target point is too close to LaunchPoint.");
                 return;
@@ -59,7 +62,13 @@ namespace Game.Gameplay
                 return;
             }
 
-            var targetDirection = direction.normalized;
+            var targetDirection = ClampVerticalDirection(rawDirection);
+            if (targetDirection.sqrMagnitude <= 0.000001f)
+            {
+                LogLaunchErrorOnce("clampedDirection", "Could not produce a valid launch direction.");
+                return;
+            }
+
             var velocity = targetDirection * shotSpeed;
 
             GameObject prefabToUse = projectilePrefab;
@@ -103,6 +112,31 @@ namespace Game.Gameplay
             OnLaunched?.Invoke();
         }
 
+        Vector3 ClampVerticalDirection(Vector3 rawDirection)
+        {
+            var horizontal = Vector3.ProjectOnPlane(rawDirection, Vector3.up);
+            float horizontalMagnitude = horizontal.magnitude;
+
+            if (horizontalMagnitude <= 0.0001f)
+            {
+                if (rawDirection.y > 0f)
+                    return Vector3.up;
+
+                horizontal = Vector3.ProjectOnPlane(launchPoint.forward, Vector3.up);
+                if (horizontal.sqrMagnitude <= 0.000001f)
+                    horizontal = Vector3.forward;
+
+                horizontalMagnitude = horizontal.magnitude;
+            }
+
+            float verticalAngle = Mathf.Atan2(rawDirection.y, horizontalMagnitude) * Mathf.Rad2Deg;
+            float clampedAngle = Mathf.Max(verticalAngle, minimumVerticalAngle);
+            float angleRadians = clampedAngle * Mathf.Deg2Rad;
+
+            return (horizontal.normalized * Mathf.Cos(angleRadians) +
+                    Vector3.up * Mathf.Sin(angleRadians)).normalized;
+        }
+
         void LogLaunchErrorOnce(string key, string message)
         {
             if (loggedLaunchErrors.Add(key))
@@ -112,8 +146,21 @@ namespace Game.Gameplay
         IEnumerator RestoreLoadedBallNextFrame()
         {
             yield return null;
-            if (loadedBallVisual != null)
-                loadedBallVisual.SetActive(true);
+
+            if (loadedBallVisual == null) yield break;
+
+            if (shotCounter == null)
+            {
+                if (!loggedMissingShotCounter)
+                {
+                    loggedMissingShotCounter = true;
+                    Debug.LogError("[LaunchController] ShotCounter is not assigned; keeping the loaded-ball preview hidden after launch.", this);
+                }
+
+                yield break;
+            }
+
+            loadedBallVisual.SetActive(shotCounter.RemainingShots > 0);
         }
     }
 }
