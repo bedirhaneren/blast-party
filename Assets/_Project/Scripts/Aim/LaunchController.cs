@@ -96,6 +96,7 @@ namespace Game.Gameplay
             rb.angularVelocity = Vector3.zero;
 
             proj.GravityScale = gravityScale;
+            proj.HoldLineUntil(targetPoint, targetDirection);
 
             if (trajectoryLineRenderer != null)
                 trajectoryLineRenderer.Hide();

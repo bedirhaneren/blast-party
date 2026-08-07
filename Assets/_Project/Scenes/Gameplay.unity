@@ -1029,7 +1029,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -3222,8 +3222,8 @@ MonoBehaviour:
   powerUpManager: {fileID: 1848317236}
   loadedBallVisual: {fileID: 0}
   shotCounter: {fileID: 1848317233}
-  shotSpeed: 45
-  gravityScale: 0.15
+  shotSpeed: 30
+  gravityScale: 1
   minimumVerticalAngle: -5
 --- !u!4 &1968048342
 Transform:
