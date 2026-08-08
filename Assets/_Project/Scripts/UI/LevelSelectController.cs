@@ -21,6 +21,13 @@ namespace Game.UI
 
             foreach (var level in levels)
             {
+                // A gap in the inspector list should cost one button, not the whole screen.
+                if (level == null)
+                {
+                    Debug.LogWarning($"[LevelSelectController] Empty slot in the level list on '{name}'; skipping it.", this);
+                    continue;
+                }
+
                 var buttonGo = new GameObject($"LevelButton_{level.levelId}", typeof(RectTransform), typeof(Image), typeof(Button));
                 buttonGo.transform.SetParent(buttonContainer, false);
 

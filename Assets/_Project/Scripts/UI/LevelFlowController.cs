@@ -40,7 +40,8 @@ namespace Game.UI
             var economy = ServiceLocator.Get<EconomyManager>();
             int coinsEarned = wasAlreadyCompleted ? 0 : economy.AwardForStars(stars);
 
-            bool hasNext = Array.Exists(allLevels, l => l.levelId == currentLevel.levelId + 1);
+            // Tolerate a gap in the inspector list rather than throwing mid-win.
+            bool hasNext = Array.Exists(allLevels, l => l != null && l.levelId == currentLevel.levelId + 1);
             resultPopup.ShowWon(stars, coinsEarned, hasNext);
 
             if (!wasAlreadyCompleted && powerUpManager != null && powerUpUnlockPopup != null)
@@ -59,7 +60,7 @@ namespace Game.UI
         public void LoadNextLevel()
         {
             var current = levelLoader.CurrentLevel;
-            var next = Array.Find(allLevels, l => l.levelId == current.levelId + 1);
+            var next = Array.Find(allLevels, l => l != null && l.levelId == current.levelId + 1);
             if (next == null) return;
 
             resultPopup.Hide();
