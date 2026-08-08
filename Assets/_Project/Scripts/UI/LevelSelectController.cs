@@ -61,5 +61,10 @@ namespace Game.UI
             LevelSelection.PendingLevel = level;
             GameManager.Instance.GoToGameplay();
         }
+
+        public void OnHomePressed()
+        {
+            GameManager.Instance.GoToMainMenu();
+        }
     }
 }
