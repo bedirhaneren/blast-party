@@ -35,8 +35,10 @@ namespace Game.UI
             bool wasAlreadyCompleted = progression.IsCompleted(currentLevel.levelId);
             progression.ReportLevelComplete(currentLevel.levelId, stars);
 
+            // Coins are the reward for clearing a level, not for repeating one - otherwise the
+            // first level can be farmed for an unlimited balance.
             var economy = ServiceLocator.Get<EconomyManager>();
-            int coinsEarned = economy.AwardForStars(stars);
+            int coinsEarned = wasAlreadyCompleted ? 0 : economy.AwardForStars(stars);
 
             bool hasNext = Array.Exists(allLevels, l => l.levelId == currentLevel.levelId + 1);
             resultPopup.ShowWon(stars, coinsEarned, hasNext);
