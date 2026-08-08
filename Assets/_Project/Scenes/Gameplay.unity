@@ -4413,6 +4413,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d5155bc867cbab49918b56b639ea45d, type: 2}
   - {fileID: 11400000, guid: c5406e6f0f16e5646b9f1f4241052a25, type: 2}
   - {fileID: 11400000, guid: 2c175ee43fc8f444bbfeafdc7d978332, type: 2}
+  - {fileID: 11400000, guid: f66f785c2341a7d4f92b7e9ee2fee47e, type: 2}
+  - {fileID: 11400000, guid: 749ca08b2b6d86c4d87d12f6cf1f2e74, type: 2}
+  - {fileID: 11400000, guid: 38385aa79c2edb64d9c35a6451affcf2, type: 2}
+  - {fileID: 11400000, guid: 0dc12a2bc4fdb9247a32db832a53a8a0, type: 2}
+  - {fileID: 11400000, guid: 6bf8bf052bdf550488718bb71be08d20, type: 2}
+  - {fileID: 11400000, guid: 0dd5226edf278b64aba52ad4a5b6cad0, type: 2}
 --- !u!114 &1848317236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4594,6 +4600,7 @@ GameObject:
   - component: {fileID: 1968048342}
   - component: {fileID: 1968048341}
   - component: {fileID: 1968048340}
+  - component: {fileID: 1968048343}
   m_Layer: 0
   m_Name: Launcher
   m_TagString: Untagged
@@ -4666,6 +4673,24 @@ Transform:
   - {fileID: 200475028}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1968048343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968048339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2ef98fcae21204c85918d3630d267c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.CannonRecoil
+  launchController: {fileID: 1968048341}
+  recoilTarget: {fileID: 254206330}
+  kickBack: 0.16
+  kickPitch: 6
+  kickDuration: 0.05
+  returnDuration: 0.26
 --- !u!1 &1977647277
 GameObject:
   m_ObjectHideFlags: 0
