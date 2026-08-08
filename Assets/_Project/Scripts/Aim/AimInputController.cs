@@ -17,6 +17,13 @@ namespace Game.Gameplay
         [SerializeField] bool allowPlaneFallback = false;
         [SerializeField] float planeHeight = 1f;
 
+        [Header("Play area")]
+        [Tooltip("A tap that hits nothing is pulled back into this box, so a shot at the empty " +
+                 "sky still travels to the table instead of sailing off past the painted floor.")]
+        [SerializeField] bool clampMissesToPlayArea = true;
+        [SerializeField] Vector3 playAreaMin = new Vector3(-2.5f, 1.05f, 2.5f);
+        [SerializeField] Vector3 playAreaMax = new Vector3(2.5f, 2.6f, 6.0f);
+
         Camera resolvedCamera;
 
         void Awake()
@@ -49,17 +56,28 @@ namespace Game.Gameplay
             {
                 targetPoint = hit.point;
             }
-            else if (allowPlaneFallback)
-            {
-                var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
-                if (plane.Raycast(ray, out float enter))
-                    targetPoint = ray.GetPoint(enter);
-                else
-                    targetPoint = ray.GetPoint(missTargetDistance);
-            }
             else
             {
-                targetPoint = ray.GetPoint(missTargetDistance);
+                if (allowPlaneFallback)
+                {
+                    var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
+                    targetPoint = plane.Raycast(ray, out float enter)
+                        ? ray.GetPoint(enter)
+                        : ray.GetPoint(missTargetDistance);
+                }
+                else
+                {
+                    targetPoint = ray.GetPoint(missTargetDistance);
+                }
+
+                // Only misses get pulled back - a real hit is already inside the play area.
+                if (clampMissesToPlayArea)
+                {
+                    targetPoint = new Vector3(
+                        Mathf.Clamp(targetPoint.x, playAreaMin.x, playAreaMax.x),
+                        Mathf.Clamp(targetPoint.y, playAreaMin.y, playAreaMax.y),
+                        Mathf.Clamp(targetPoint.z, playAreaMin.z, playAreaMax.z));
+                }
             }
 
             launchController.LaunchAt(targetPoint);

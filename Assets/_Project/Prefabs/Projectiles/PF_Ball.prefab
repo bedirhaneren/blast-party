@@ -99,6 +99,13 @@ MonoBehaviour:
   lifetime: 8
   gravityScale: 0.15
   impactSfxThreshold: 3
+  despawnBelowY: -6
+  despawnBeyondZ: 70
+  despawnBeyondX: 40
+  restSpeed: 0.5
+  restDelay: 2.2
+  postImpactDrag: 4
+  postImpactAngularDrag: 2
 --- !u!1 &9151617240224911292
 GameObject:
   m_ObjectHideFlags: 0
