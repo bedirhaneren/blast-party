@@ -95,7 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 688c26821fed82241b444f630f707866, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.BreakableTarget
-  clearShrinkDuration: 0.12
+  clearShrinkDuration: 0.28
   clearEffectPrefab: {fileID: 3324486855099573852, guid: 06e2844bf23508349a67d7b85bef0a20, type: 3}
   shrinkOnClear: 0
   impactThreshold: 4.5

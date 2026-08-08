@@ -95,7 +95,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c22846451eeee2f479d8fd6c1ee37935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.FallOffTarget
-  clearShrinkDuration: 0.12
+  clearShrinkDuration: 0.28
+  clearEffectPrefab: {fileID: 0}
+  shrinkOnClear: 1
+  clearBelowY: 0.5
+  settleDelay: 0.35
+  maxFallWait: 2
 --- !u!1001 &2316563635039402411
 PrefabInstance:
   m_ObjectHideFlags: 0
