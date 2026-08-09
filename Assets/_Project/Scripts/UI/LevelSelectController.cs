@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using Game.Core;
 using Game.Gameplay;
 
@@ -9,6 +8,7 @@ namespace Game.UI
     {
         [SerializeField] LevelDataSO[] levels;
         [SerializeField] RectTransform buttonContainer;
+        [SerializeField] LevelButtonUI buttonPrefab;
 
         void Start()
         {
@@ -17,6 +17,12 @@ namespace Game.UI
 
         void BuildButtons()
         {
+            if (buttonPrefab == null || buttonContainer == null)
+            {
+                Debug.LogError($"[LevelSelectController] Button prefab or container is not assigned on '{name}'.", this);
+                return;
+            }
+
             var progression = ServiceLocator.Get<ProgressionManager>();
 
             foreach (var level in levels)
@@ -28,38 +34,16 @@ namespace Game.UI
                     continue;
                 }
 
-                var buttonGo = new GameObject($"LevelButton_{level.levelId}", typeof(RectTransform), typeof(Image), typeof(Button));
-                buttonGo.transform.SetParent(buttonContainer, false);
+                var card = Instantiate(buttonPrefab, buttonContainer);
+                card.name = $"LevelButton_{level.levelId}";
 
-                var textGo = new GameObject("Label", typeof(RectTransform));
-                textGo.transform.SetParent(buttonGo.transform, false);
-                var textRect = textGo.GetComponent<RectTransform>();
-                textRect.anchorMin = Vector2.zero;
-                textRect.anchorMax = Vector2.one;
-                textRect.offsetMin = Vector2.zero;
-                textRect.offsetMax = Vector2.zero;
-
-                var text = textGo.AddComponent<Text>();
-                text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                text.alignment = TextAnchor.MiddleCenter;
-                text.color = Color.black;
-                text.fontSize = 20;
-
-                bool unlocked = progression.IsUnlocked(level.levelId);
-                int stars = progression.GetBestStars(level.levelId);
-
-                text.text = unlocked
-                    ? $"{level.levelId}\n{new string('*', stars)}{new string('-', Mathf.Max(0, 3 - stars))}"
-                    : "LOCKED";
-
-                var image = buttonGo.GetComponent<Image>();
-                image.color = unlocked ? new Color(0.35f, 0.75f, 0.45f) : new Color(0.55f, 0.55f, 0.55f);
-
-                var button = buttonGo.GetComponent<Button>();
-                button.interactable = unlocked;
-
-                var capturedLevel = level;
-                button.onClick.AddListener(() => SelectLevel(capturedLevel));
+                var captured = level;
+                card.Bind(
+                    level.levelId,
+                    progression.IsUnlocked(level.levelId),
+                    progression.IsCompleted(level.levelId),
+                    progression.GetBestStars(level.levelId),
+                    () => SelectLevel(captured));
             }
         }
 
