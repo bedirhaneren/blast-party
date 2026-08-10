@@ -25,6 +25,9 @@ namespace Game.Gameplay
         bool loggedMissingShotCounter;
 
         public Transform LaunchPoint => launchPoint;
+        public bool CanLaunchWithoutShots =>
+            powerUpManager != null && powerUpManager.IsUnlimitedNormalShotsActive;
+        public bool LastLaunchConsumesShot { get; private set; } = true;
 
         /// <summary>Launches a projectile from launchPoint straight toward targetPoint.</summary>
         public void LaunchAt(Vector3 targetPoint)
@@ -49,7 +52,7 @@ namespace Game.Gameplay
             }
 
             GameObject candidatePrefab = projectilePrefab;
-            if (powerUpManager != null && powerUpManager.SelectedPowerUp != null &&
+            if (!CanLaunchWithoutShots && powerUpManager != null && powerUpManager.SelectedPowerUp != null &&
                 powerUpManager.SelectedPowerUp.projectilePrefabOverride != null)
             {
                 candidatePrefab = powerUpManager.SelectedPowerUp.projectilePrefabOverride;
@@ -110,6 +113,7 @@ namespace Game.Gameplay
                 StartCoroutine(RestoreLoadedBallNextFrame());
             }
 
+            LastLaunchConsumesShot = !CanLaunchWithoutShots;
             OnLaunched?.Invoke();
         }
 

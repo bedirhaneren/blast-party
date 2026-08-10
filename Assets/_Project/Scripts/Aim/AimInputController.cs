@@ -47,7 +47,7 @@ namespace Game.Gameplay
             var eventSystem = EventSystem.current;
             if (eventSystem != null && eventSystem.IsPointerOverGameObject(pointerId)) return;
 
-            if (shotCounter.RemainingShots <= 0) return;
+            if (shotCounter.RemainingShots <= 0 && !launchController.CanLaunchWithoutShots) return;
 
             var ray = resolvedCamera.ScreenPointToRay(screenPos);
             Vector3 targetPoint;

@@ -20,6 +20,8 @@ namespace Game.UI
         [SerializeField] RectTransform scaleTarget;
         [SerializeField] GameObject countBadge;
         [SerializeField] TMP_Text countText;
+        [SerializeField] GameObject activeTimerRoot;
+        [SerializeField] TMP_Text activeTimerText;
 
         [Header("State tints")]
         [SerializeField] Color readyTint = Color.white;
@@ -37,7 +39,7 @@ namespace Game.UI
         [SerializeField] float pressScale = 0.9f;
         [SerializeField] float pressDuration = 0.18f;
 
-        enum SlotState { Locked, Ready, Armed, Spent }
+        enum SlotState { Locked, Ready, Armed, Active, Spent }
 
         SlotState currentState = (SlotState)(-1);
         int shownCharges = -1;
@@ -77,13 +79,29 @@ namespace Game.UI
                 ApplyState(state);
             }
 
-            if (charges != shownCharges)
+            int displayedValue = state == SlotState.Active
+                ? Mathf.CeilToInt(powerUpManager.ActiveTimeRemaining)
+                : charges;
+
+            if (displayedValue != shownCharges)
             {
-                shownCharges = charges;
-                countText.text = charges.ToString();
+                shownCharges = displayedValue;
+                countText.text = displayedValue.ToString();
             }
 
-            if (state == SlotState.Armed)
+            bool showActiveTimer = state == SlotState.Active &&
+                                   activeTimerRoot != null && activeTimerText != null;
+            if (activeTimerRoot != null && activeTimerRoot.activeSelf != showActiveTimer)
+                activeTimerRoot.SetActive(showActiveTimer);
+
+            if (showActiveTimer)
+            {
+                activeTimerText.text =
+                    $"<size=52%><b>SINIRSIZ ATIŞ</b></size>\n" +
+                    $"<b>{powerUpManager.ActiveTimeRemaining:0.0}</b><size=42%> SN</size>";
+            }
+
+            if (state == SlotState.Armed || state == SlotState.Active)
             {
                 float k = (Mathf.Sin(Time.unscaledTime * glowPulseSpeed) + 1f) * 0.5f;
                 var c = glowColor;
@@ -103,6 +121,7 @@ namespace Game.UI
 
             charges = powerUpManager.GetRemainingCharges(powerUp);
 
+            if (powerUpManager.IsActive(powerUp)) return SlotState.Active;
             if (powerUpManager.SelectedPowerUp == powerUp) return SlotState.Armed;
             return charges > 0 ? SlotState.Ready : SlotState.Spent;
         }
@@ -131,6 +150,14 @@ namespace Game.UI
                     icon.color = readyTint;
                     countBadge.SetActive(true);
                     button.interactable = true;
+                    SetGlow(true);
+                    stateScale = armedScale;
+                    break;
+
+                case SlotState.Active:
+                    icon.color = readyTint;
+                    countBadge.SetActive(true);
+                    button.interactable = false;
                     SetGlow(true);
                     stateScale = armedScale;
                     break;

@@ -31,6 +31,7 @@ namespace Game.Gameplay
 
         void HandleShotFired()
         {
+            if (launchController != null && !launchController.LastLaunchConsumesShot) return;
             if (RemainingShots <= 0) return;
 
             RemainingShots = Mathf.Max(0, RemainingShots - 1);

@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Game.Core;
 using Game.Gameplay;
@@ -88,7 +89,9 @@ namespace Game.UI
 
             if (GameManager.Instance == null)
             {
-                Debug.LogError("[SettingsPanelUI] GameManager is missing; cannot return to the main menu.", this);
+                // Gameplay can be started directly while iterating in the Editor. In that case
+                // Bootstrap never ran, so rebuild the normal application flow before returning.
+                SceneManager.LoadScene("Bootstrap", LoadSceneMode.Single);
                 return;
             }
 

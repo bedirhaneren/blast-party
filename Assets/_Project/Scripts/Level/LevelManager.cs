@@ -10,6 +10,7 @@ namespace Game.Gameplay
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] ShotCounter shotCounter;
         [SerializeField] AimInputController aimInputController;
+        [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] float loseCheckDelay = 2.5f;
 
         public event Action<int> OnLevelWon;
@@ -72,8 +73,18 @@ namespace Game.Gameplay
         {
             yield return new WaitForSeconds(loseCheckDelay);
 
+            if (powerUpManager != null && powerUpManager.IsUnlimitedNormalShotsActive)
+            {
+                while (powerUpManager.IsUnlimitedNormalShotsActive)
+                    yield return null;
+
+                // Give the final free projectile the same settle window as an ordinary last shot.
+                yield return new WaitForSeconds(loseCheckDelay);
+            }
+
             if (levelEnded) yield break;
             if (TargetRegistry.Instance == null) yield break;
+            if (shotCounter != null && shotCounter.RemainingShots > 0) yield break;
 
             if (TargetRegistry.Instance.RemainingCount > 0)
             {

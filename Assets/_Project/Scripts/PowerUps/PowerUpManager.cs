@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,8 +11,19 @@ namespace Game.Gameplay
         [SerializeField] PowerUpDefinitionSO[] allPowerUps;
 
         public PowerUpDefinitionSO SelectedPowerUp { get; private set; }
+        public PowerUpDefinitionSO ActiveTimedPowerUp { get; private set; }
+
+        public bool IsUnlimitedNormalShotsActive =>
+            ActiveTimedPowerUp != null &&
+            ActiveTimedPowerUp.effectType == PowerUpEffectType.UnlimitedNormalShots;
+
+        public float ActiveTimeRemaining => ActiveTimedPowerUp == null
+            ? 0f
+            : Mathf.Max(0f, activeUntil - Time.unscaledTime);
 
         readonly Dictionary<string, int> remainingCharges = new Dictionary<string, int>();
+        Coroutine timedEffectRoutine;
+        float activeUntil;
 
         void Awake()
         {
@@ -23,8 +35,9 @@ namespace Game.Gameplay
         public bool IsUnlocked(PowerUpDefinitionSO powerUp)
         {
             if (powerUp == null) return false;
-            var progression = ServiceLocator.Get<ProgressionManager>();
-            return progression.IsCompleted(powerUp.unlockLevelId);
+            if (powerUp.unlockLevelId <= 0) return true;
+            return ServiceLocator.TryGet<ProgressionManager>(out var progression) &&
+                   progression.IsCompleted(powerUp.unlockLevelId);
         }
 
         public int GetRemainingCharges(PowerUpDefinitionSO powerUp)
@@ -34,6 +47,12 @@ namespace Game.Gameplay
 
         public void ResetForNewLevel()
         {
+            if (timedEffectRoutine != null)
+                StopCoroutine(timedEffectRoutine);
+
+            timedEffectRoutine = null;
+            ActiveTimedPowerUp = null;
+            activeUntil = 0f;
             SelectedPowerUp = null;
             remainingCharges.Clear();
             if (allPowerUps == null) return;
@@ -53,11 +72,22 @@ namespace Game.Gameplay
             if (!IsUnlocked(powerUp)) return;
             if (GetRemainingCharges(powerUp) <= 0) return;
 
+            if (powerUp.effectType == PowerUpEffectType.UnlimitedNormalShots)
+            {
+                ActivateTimedPowerUp(powerUp);
+                return;
+            }
+
+            if (ActiveTimedPowerUp != null) return;
+
             SelectedPowerUp = SelectedPowerUp == powerUp ? null : powerUp;
         }
 
         public GameObject ConsumeSelectedProjectile(GameObject defaultProjectile)
         {
+            if (IsUnlimitedNormalShotsActive)
+                return defaultProjectile;
+
             if (SelectedPowerUp == null) return defaultProjectile;
 
             var prefab = SelectedPowerUp.projectilePrefabOverride;
@@ -69,6 +99,36 @@ namespace Game.Gameplay
 
             SelectedPowerUp = null;
             return prefab != null ? prefab : defaultProjectile;
+        }
+
+        public bool IsActive(PowerUpDefinitionSO powerUp)
+        {
+            return powerUp != null && ActiveTimedPowerUp == powerUp;
+        }
+
+        void ActivateTimedPowerUp(PowerUpDefinitionSO powerUp)
+        {
+            if (ActiveTimedPowerUp != null) return;
+
+            SelectedPowerUp = null;
+            remainingCharges[powerUp.powerUpId] = Mathf.Max(0, GetRemainingCharges(powerUp) - 1);
+            ActiveTimedPowerUp = powerUp;
+            activeUntil = Time.unscaledTime + Mathf.Max(0.1f, powerUp.duration);
+
+            if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                audio.PlayPowerUpUse();
+
+            timedEffectRoutine = StartCoroutine(TimedEffectRoutine());
+        }
+
+        IEnumerator TimedEffectRoutine()
+        {
+            while (Time.unscaledTime < activeUntil)
+                yield return null;
+
+            ActiveTimedPowerUp = null;
+            activeUntil = 0f;
+            timedEffectRoutine = null;
         }
     }
 }
