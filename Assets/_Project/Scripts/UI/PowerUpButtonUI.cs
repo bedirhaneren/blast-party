@@ -79,9 +79,7 @@ namespace Game.UI
                 ApplyState(state);
             }
 
-            int displayedValue = state == SlotState.Active
-                ? Mathf.CeilToInt(powerUpManager.ActiveTimeRemaining)
-                : charges;
+            int displayedValue = charges;
 
             if (displayedValue != shownCharges)
             {
