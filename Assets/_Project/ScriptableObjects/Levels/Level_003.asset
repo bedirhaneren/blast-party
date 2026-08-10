@@ -25,8 +25,8 @@ MonoBehaviour:
     position: {x: 0, y: 1.181, z: 4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: 0, y: 1.561, z: 4}
-  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
-    position: {x: 0, y: 1.941, z: 4}
+  - targetPrefab: {fileID: 4178205749047716567, guid: c68cdaea07de14040984e248e757b896, type: 3}
+    position: {x: 0, y: 1.641, z: 4}
   - targetPrefab: {fileID: 4170277031114949173, guid: 836a17584a917b84793cab884a4ac907, type: 3}
     position: {x: 1.2, y: 1.261, z: 4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,8 +12,10 @@ namespace Game.Gameplay
         [SerializeField] BoxCollider tabletopCollider;
 
         public LevelDataSO CurrentLevel { get; private set; }
+        public event Action<LevelDataSO> OnLevelLoaded;
 
         readonly List<GameObject> spawnedObjects = new List<GameObject>();
+        public IReadOnlyList<GameObject> SpawnedObjects => spawnedObjects;
 
         void Start()
         {
@@ -68,6 +71,8 @@ namespace Game.Gameplay
 
             if (shotCounter != null)
                 shotCounter.Initialize(levelData.shotLimit);
+
+            OnLevelLoaded?.Invoke(levelData);
         }
 
         void ValidateOverlaps(LevelDataSO levelData)

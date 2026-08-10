@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -6,6 +7,8 @@ namespace Game.Gameplay
 {
     public class AimInputController : MonoBehaviour
     {
+        public event Action OnAimInteractionStarted;
+
         [SerializeField] LaunchController launchController;
         [SerializeField] ShotCounter shotCounter;
         [SerializeField] Camera aimCamera;
@@ -48,6 +51,8 @@ namespace Game.Gameplay
             if (eventSystem != null && eventSystem.IsPointerOverGameObject(pointerId)) return;
 
             if (shotCounter.RemainingShots <= 0 && !launchController.CanLaunchWithoutShots) return;
+
+            OnAimInteractionStarted?.Invoke();
 
             var ray = resolvedCamera.ScreenPointToRay(screenPos);
             Vector3 targetPoint;

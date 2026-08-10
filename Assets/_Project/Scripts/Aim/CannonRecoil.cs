@@ -13,8 +13,8 @@ namespace Game.Gameplay
         [SerializeField] Transform recoilTarget;
 
         [Header("Kick")]
-        [SerializeField] float kickBack = 0.22f;
-        [SerializeField] float kickPitch = 6f;
+        [SerializeField] float kickBack = 0.04f;
+        [SerializeField] float kickPitch = 2f;
         [Tooltip("Snap out fast, ease back slowly - that contrast is what sells the punch.")]
         [SerializeField] float kickDuration = 0.05f;
         [SerializeField] float returnDuration = 0.26f;

@@ -104,6 +104,8 @@ MonoBehaviour:
   despawnBeyondX: 40
   restSpeed: 0.5
   restDelay: 2.2
+  popDuration: 0.2
+  popScale: 1.22
   postImpactDrag: 4
   postImpactAngularDrag: 2
 --- !u!1 &9151617240224911292

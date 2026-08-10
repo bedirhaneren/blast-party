@@ -15,6 +15,10 @@ namespace Game.Gameplay
         [Tooltip("Safety net for a target that never reaches the floor.")]
         [SerializeField] float maxFallWait = 2f;
 
+        [Header("Ground impact")]
+        [Tooltip("When enabled, this target clears immediately on touching the Ground after leaving the table.")]
+        [SerializeField] bool clearOnGroundCollision;
+
         bool falling;
 
         public void NotifyFellOff()
@@ -22,6 +26,20 @@ namespace Game.Gameplay
             if (falling || IsCleared) return;
             falling = true;
             StartCoroutine(ClearAfterLanding());
+        }
+
+        void OnCollisionEnter(Collision collision)
+        {
+            if (!clearOnGroundCollision || !falling || IsCleared)
+                return;
+
+            // The target must first leave TableBounds, so projectile impacts and collisions
+            // with other targets on the tabletop can never trigger the ground effect.
+            if (!collision.gameObject.name.Equals("Ground", System.StringComparison.Ordinal))
+                return;
+
+            StopAllCoroutines();
+            MarkCleared();
         }
 
         IEnumerator ClearAfterLanding()

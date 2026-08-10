@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Game.Core;
 
@@ -29,6 +30,10 @@ namespace Game.Gameplay
         [SerializeField] float restSpeed = 0.5f;
         [SerializeField] float restDelay = 2.2f;
 
+        [Header("Pop despawn effect")]
+        [SerializeField, Min(0.05f)] float popDuration = 0.2f;
+        [SerializeField, Min(1f)] float popScale = 1.22f;
+
         [Header("After impact")]
         [Tooltip("Drag applied from the first contact onwards so the ball drops near what it hit " +
                  "instead of skipping away past the painted floor. Flight before impact is untouched.")]
@@ -37,6 +42,8 @@ namespace Game.Gameplay
 
         float restTimer;
         bool hasImpacted;
+        bool isDespawning;
+        Vector3 initialScale;
 
         public MovementMode Mode
         {
@@ -60,11 +67,12 @@ namespace Game.Gameplay
         {
             rb = GetComponent<Rigidbody>();
             rb.useGravity = false;
+            initialScale = transform.localScale;
         }
 
         void Start()
         {
-            Destroy(gameObject, lifetime);
+            StartCoroutine(LifetimeRoutine());
         }
 
         /// <summary>
@@ -103,10 +111,12 @@ namespace Game.Gameplay
         /// <summary>True when the ball has been cleared away this step.</summary>
         bool CheckDespawn()
         {
+            if (isDespawning) return true;
+
             var p = rb.position;
             if (p.y < despawnBelowY || p.z > despawnBeyondZ || Mathf.Abs(p.x) > despawnBeyondX)
             {
-                Destroy(gameObject);
+                BeginPopDespawn();
                 return true;
             }
 
@@ -122,12 +132,66 @@ namespace Game.Gameplay
             restTimer += Time.fixedDeltaTime;
             if (restTimer < restDelay) return false;
 
-            Destroy(gameObject);
+            BeginPopDespawn();
             return true;
+        }
+
+        IEnumerator LifetimeRoutine()
+        {
+            yield return new WaitForSeconds(lifetime);
+            BeginPopDespawn();
+        }
+
+        void BeginPopDespawn()
+        {
+            if (isDespawning) return;
+            isDespawning = true;
+            holdingLine = false;
+
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+
+            foreach (var ownCollider in GetComponentsInChildren<Collider>())
+                ownCollider.enabled = false;
+
+            StartCoroutine(PopAndDespawnRoutine());
+        }
+
+        IEnumerator PopAndDespawnRoutine()
+        {
+            float duration = Mathf.Max(0.05f, popDuration);
+            float growEnd = duration * 0.38f;
+            float elapsed = 0f;
+            Vector3 peakScale = initialScale * popScale;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+
+                if (elapsed < growEnd)
+                {
+                    float t = Mathf.Clamp01(elapsed / growEnd);
+                    float eased = 1f - (1f - t) * (1f - t);
+                    transform.localScale = Vector3.LerpUnclamped(initialScale, peakScale, eased);
+                }
+                else
+                {
+                    float t = Mathf.Clamp01((elapsed - growEnd) / (duration - growEnd));
+                    float eased = t * t;
+                    transform.localScale = Vector3.LerpUnclamped(peakScale, Vector3.zero, eased);
+                }
+
+                yield return null;
+            }
+
+            Destroy(gameObject);
         }
 
         void OnCollisionEnter(Collision collision)
         {
+            if (isDespawning) return;
+
             // First contact hands the ball over to ordinary physics.
             holdingLine = false;
 

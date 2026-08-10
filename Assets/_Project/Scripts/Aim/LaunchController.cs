@@ -15,6 +15,10 @@ namespace Game.Gameplay
         [SerializeField] GameObject loadedBallVisual;
         [SerializeField] ShotCounter shotCounter;
 
+        [Header("Cannon visual aiming")]
+        [Tooltip("Optional visual body whose barrel points along its local -Z axis.")]
+        [SerializeField] Transform cannonVisual;
+
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
         [SerializeField, Range(-45f, 0f)] private float minimumVerticalAngle = -5f;
@@ -23,11 +27,24 @@ namespace Game.Gameplay
 
         readonly HashSet<string> loggedLaunchErrors = new HashSet<string>();
         bool loggedMissingShotCounter;
+        Quaternion cannonRestRotation;
+        Vector3 cannonRestBarrelDirection;
+        bool hasCannonVisualReference;
 
         public Transform LaunchPoint => launchPoint;
         public bool CanLaunchWithoutShots =>
             powerUpManager != null && powerUpManager.IsUnlimitedNormalShotsActive;
         public bool LastLaunchConsumesShot { get; private set; } = true;
+
+        void Awake()
+        {
+            if (cannonVisual == null)
+                return;
+
+            cannonRestRotation = cannonVisual.rotation;
+            cannonRestBarrelDirection = -cannonVisual.forward;
+            hasCannonVisualReference = cannonRestBarrelDirection.sqrMagnitude > 0.000001f;
+        }
 
         /// <summary>Launches a projectile from launchPoint straight toward targetPoint.</summary>
         public void LaunchAt(Vector3 targetPoint)
@@ -98,6 +115,8 @@ namespace Game.Gameplay
             rb.linearVelocity = velocity;
             rb.angularVelocity = Vector3.zero;
 
+            AimCannonVisual(targetDirection);
+
             proj.GravityScale = gravityScale;
             proj.HoldLineUntil(targetPoint, targetDirection);
 
@@ -115,6 +134,18 @@ namespace Game.Gameplay
 
             LastLaunchConsumesShot = !CanLaunchWithoutShots;
             OnLaunched?.Invoke();
+        }
+
+        void AimCannonVisual(Vector3 targetDirection)
+        {
+            if (!hasCannonVisualReference || targetDirection.sqrMagnitude <= 0.000001f)
+                return;
+
+            Quaternion aimDelta = Quaternion.FromToRotation(
+                cannonRestBarrelDirection,
+                targetDirection.normalized);
+
+            cannonVisual.rotation = aimDelta * cannonRestRotation;
         }
 
         Vector3 ClampVerticalDirection(Vector3 rawDirection)
