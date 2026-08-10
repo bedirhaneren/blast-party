@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c92819defa77342b37276ee1039eb0, type: 3}
+  m_Name: Level_014
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
+  levelId: 14
+  levelName: Crate Towers
+  shotLimit: 12
+  starThresholds: 000000000300000006000000
+  targetPlacements:
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: -1.5, y: 1.01, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: -0.5, y: 1.01, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: 0.5, y: 1.01, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: 1.5, y: 1.01, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a966c1d0a2f08d941b536518233e455d, type: 3}
+    position: {x: -1, y: 2.02, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a966c1d0a2f08d941b536518233e455d, type: 3}
+    position: {x: 1, y: 2.02, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: -1, y: 2.27, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a7ef414f06e9452489113d17d0dcc2de, type: 3}
+    position: {x: 1, y: 2.27, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a966c1d0a2f08d941b536518233e455d, type: 3}
+    position: {x: -1, y: 3.28, z: 4.2}
+  - targetPrefab: {fileID: 2673613723608686867, guid: a966c1d0a2f08d941b536518233e455d, type: 3}
+    position: {x: 1, y: 3.28, z: 4.2}
