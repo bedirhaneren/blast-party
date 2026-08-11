@@ -3,3 +3,12 @@ enabled = true
 startup_timeout_sec = 30
 tool_timeout_sec = 300
 url = "http://localhost:23772/p/6c104d06"
+
+[mcp_servers.ai-game-developer.tools.assets-refresh]
+approval_mode = "approve"
+
+[mcp_servers.ai-game-developer.tools.script-execute]
+approval_mode = "approve"
+
+[mcp_servers.ai-game-developer.tools.scene-open]
+approval_mode = "approve"
