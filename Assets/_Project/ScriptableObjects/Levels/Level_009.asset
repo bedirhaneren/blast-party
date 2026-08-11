@@ -27,8 +27,8 @@ MonoBehaviour:
     position: {x: -1.8, y: 2.3762107, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: -0.9, y: 1.1799526, z: 4.4}
-  - targetPrefab: {fileID: 4178205749047716567, guid: c68cdaea07de14040984e248e757b896, type: 3}
-    position: {x: -0.9, y: 1.2398579, z: 4.4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.9, y: 1.5398579, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: -0.9, y: 1.8997633, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
@@ -41,8 +41,8 @@ MonoBehaviour:
     position: {x: 0, y: 1.8997633, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: 0, y: 2.2596686, z: 4.4}
-  - targetPrefab: {fileID: 4178205749047716567, guid: c68cdaea07de14040984e248e757b896, type: 3}
-    position: {x: 0, y: 2.3195739, z: 4.4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 2.6195738, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: 0.9, y: 1.1799526, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
@@ -55,8 +55,8 @@ MonoBehaviour:
     position: {x: 1.8, y: 1.24, z: 4.4}
   - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
     position: {x: 1.8, y: 1.6599526, z: 4.4}
-  - targetPrefab: {fileID: 4178205749047716567, guid: c68cdaea07de14040984e248e757b896, type: 3}
-    position: {x: 1.8, y: 1.7198582, z: 4.4}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.8, y: 2.0198581, z: 4.4}
   - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
     position: {x: 1.8, y: 2.3762107, z: 4.4}
   - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}

@@ -2025,8 +2025,9 @@ MonoBehaviour:
   unlocks:
   - objectId: ice_cube
     objectName: Ice Cube
-    unlockLevelId: 2
+    unlockLevelId: 11
     sprite: {fileID: 21300000, guid: 7904b1989924d4c47bdb7a19b65672a3, type: 3}
+    showEveryTime: 1
 --- !u!4 &488870505
 Transform:
   m_ObjectHideFlags: 0

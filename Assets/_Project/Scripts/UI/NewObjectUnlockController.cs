@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using Game.Gameplay;
 
@@ -14,6 +13,7 @@ namespace Game.UI
             public string objectName;
             [Min(1)] public int unlockLevelId = 1;
             public Sprite sprite;
+            public bool showEveryTime;
         }
 
         [SerializeField] LevelLoader levelLoader;
@@ -32,26 +32,31 @@ namespace Game.UI
                 levelLoader.OnLevelLoaded -= HandleLevelLoaded;
         }
 
+        void Start()
+        {
+            if (levelLoader != null && levelLoader.CurrentLevel != null)
+                HandleLevelLoaded(levelLoader.CurrentLevel);
+        }
+
         void HandleLevelLoaded(LevelDataSO level)
         {
             if (level == null || popup == null || unlocks == null) return;
 
             foreach (var definition in unlocks)
             {
-                if (definition == null || definition.unlockLevelId > level.levelId)
+                if (definition == null ||
+                    (definition.showEveryTime
+                        ? definition.unlockLevelId != level.levelId
+                        : definition.unlockLevelId > level.levelId))
                     continue;
 
-                StartCoroutine(ShowAfterLevelInitialization(definition));
+                if (definition.showEveryTime)
+                    popup.ShowUnlockedObjectEveryTime(definition.sprite, definition.objectName);
+                else
+                    popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId);
+
                 break;
             }
-        }
-
-        IEnumerator ShowAfterLevelInitialization(ObjectUnlockDefinition definition)
-        {
-            // Keep the popup away from the pointer-up event that selected the next level.
-            // Realtime delay still runs if another transition briefly pauses gameplay.
-            yield return new WaitForSecondsRealtime(0.35f);
-            popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId);
         }
 
         public bool ShowUnlockedObject(Sprite objectSprite, string objectName)

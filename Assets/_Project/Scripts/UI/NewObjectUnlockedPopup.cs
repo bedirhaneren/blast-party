@@ -61,16 +61,26 @@ namespace Game.UI
             return ShowUnlockedObject(objectSprite, objectName, BuildObjectId(objectName));
         }
 
+        public bool ShowUnlockedObjectEveryTime(Sprite objectSprite, string objectName)
+        {
+            return Show(objectSprite, objectName, null);
+        }
+
         public bool ShowUnlockedObject(Sprite objectSprite, string objectName, string objectId)
         {
-            if (objectSprite == null || string.IsNullOrWhiteSpace(objectName) || showing)
-                return false;
-
             string key = PrefsPrefix + BuildObjectId(objectId);
             if (PlayerPrefs.GetInt(key, 0) == 1)
                 return false;
 
-            pendingPrefsKey = key;
+            return Show(objectSprite, objectName, key);
+        }
+
+        bool Show(Sprite objectSprite, string objectName, string prefsKey)
+        {
+            if (objectSprite == null || string.IsNullOrWhiteSpace(objectName) || showing)
+                return false;
+
+            pendingPrefsKey = prefsKey;
 
             objectImage.sprite = objectSprite;
             objectImage.preserveAspect = true;
