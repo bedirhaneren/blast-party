@@ -9,6 +9,7 @@ namespace Game.Gameplay
     {
         public GameObject targetPrefab;
         public Vector3 position;
+        public Vector3 eulerRotation;
     }
 
     [CreateAssetMenu(fileName = "Level_", menuName = "BlastParty/Level Data")]

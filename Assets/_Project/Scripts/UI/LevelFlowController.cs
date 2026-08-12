@@ -11,8 +11,10 @@ namespace Game.UI
         [SerializeField] LevelManager levelManager;
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] LevelResultPopup resultPopup;
+        [SerializeField] WinScreenUI winScreen;
         [SerializeField] PowerUpUnlockPopup powerUpUnlockPopup;
         [SerializeField] PowerUpManager powerUpManager;
+        [SerializeField] NextFeatureCatalog nextFeatures;
         [SerializeField] LevelDataSO[] allLevels;
 
         void OnEnable()
@@ -42,7 +44,18 @@ namespace Game.UI
 
             // Tolerate a gap in the inspector list rather than throwing mid-win.
             bool hasNext = Array.Exists(allLevels, l => l != null && l.levelId == currentLevel.levelId + 1);
-            resultPopup.ShowWon(stars, coinsEarned, hasNext);
+            if (winScreen != null)
+            {
+                var teaser = nextFeatures != null
+                    ? nextFeatures.GetTeaser(currentLevel.levelId)
+                    : default;
+                winScreen.Show(currentLevel.levelId, coinsEarned, teaser.valid, teaser.icon,
+                               teaser.displayName, teaser.progress);
+            }
+            else
+            {
+                resultPopup.ShowWon(stars, coinsEarned, hasNext);
+            }
 
             if (!wasAlreadyCompleted && powerUpManager != null && powerUpUnlockPopup != null)
             {
@@ -64,6 +77,7 @@ namespace Game.UI
             if (next == null) return;
 
             resultPopup.Hide();
+            if (winScreen != null) winScreen.Hide();
             levelManager.ResetForNewLevel();
             if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(next);
@@ -73,6 +87,7 @@ namespace Game.UI
         {
             var current = levelLoader.CurrentLevel;
             resultPopup.Hide();
+            if (winScreen != null) winScreen.Hide();
             levelManager.ResetForNewLevel();
             if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(current);
@@ -81,6 +96,7 @@ namespace Game.UI
         public void BackToLevelSelect()
         {
             resultPopup.Hide();
+            if (winScreen != null) winScreen.Hide();
             GameManager.Instance.GoToLevelSelect();
         }
     }

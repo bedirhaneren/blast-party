@@ -21,6 +21,8 @@ namespace Game.Gameplay
 
         [SerializeField] float shotSpeed = 270f;
         [SerializeField] float gravityScale = 0.15f;
+        [Tooltip("When enabled, shots use the exact target direction without vertical angle limits.")]
+        [SerializeField] bool unrestrictedAim = true;
         [SerializeField, Range(-45f, 0f)] private float minimumVerticalAngle = -5f;
 
         public event Action OnLaunched;
@@ -82,7 +84,9 @@ namespace Game.Gameplay
                 return;
             }
 
-            var targetDirection = ClampVerticalDirection(rawDirection);
+            var targetDirection = unrestrictedAim
+                ? rawDirection.normalized
+                : ClampVerticalDirection(rawDirection);
             if (targetDirection.sqrMagnitude <= 0.000001f)
             {
                 LogLaunchErrorOnce("clampedDirection", "Could not produce a valid launch direction.");

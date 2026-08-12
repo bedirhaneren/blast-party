@@ -1,0 +1,337 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c92819defa77342b37276ee1039eb0, type: 3}
+  m_Name: Level_015
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
+  levelId: 15
+  levelName: Jam Ice Fortress
+  shotLimit: 24
+  starThresholds: 000000000800000010000000
+  targetPlacements:
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.1799526, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.1799526, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.1799526, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.541858, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.541858, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.541858, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.9037633, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.9037633, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 1.9037633, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 2.2656686, z: 3.638}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 2.2656686, z: 4}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -1.0857165, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.723811, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: -0.3619055, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.3619055, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 0.723811, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 3133029470003442480, guid: 0cc8a29c5a2fda947b599310e3b56343, type: 3}
+    position: {x: 1.0857165, y: 2.2656686, z: 4.362}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: -1.8039999, y: 2.8931212, z: 3.558}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: -0.90199995, y: 2.8931212, z: 3.558}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 0, y: 2.8931212, z: 3.558}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 0.90199995, y: 2.8931212, z: 3.558}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 1.8039999, y: 2.8931212, z: 3.558}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: -1.8039999, y: 2.8931212, z: 4.442}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: -0.90199995, y: 2.8931212, z: 4.442}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 0, y: 2.8931212, z: 4.442}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 0.90199995, y: 2.8931212, z: 4.442}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 644199389160695901, guid: 52c2d58786ecadc478b24baf6bf6d76b, type: 3}
+    position: {x: 1.8039999, y: 2.8931212, z: 4.442}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: -0.929, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: -0.5574, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: -0.1858, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: 0.1858, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: 0.5574, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: 0.929, y: 3.5170212, z: 3.81}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: -0.929, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: -0.5574, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: -0.1858, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: 0.1858, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 532416398360570496, guid: ff9718d08d46eee45a90b02b4e8118fa, type: 3}
+    position: {x: 0.5574, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - targetPrefab: {fileID: 120364528298140509, guid: 0d832159624289d4fa80a47f9c4a8cd9, type: 3}
+    position: {x: 0.929, y: 3.5170212, z: 4.19}
+    eulerRotation: {x: 0, y: 0, z: 0}

@@ -16,6 +16,7 @@ namespace Game.Gameplay
 
         readonly List<GameObject> spawnedObjects = new List<GameObject>();
         public IReadOnlyList<GameObject> SpawnedObjects => spawnedObjects;
+        public BoxCollider TabletopCollider => tabletopCollider;
 
         void Start()
         {
@@ -44,7 +45,11 @@ namespace Game.Gameplay
                     var placement = levelData.targetPlacements[i];
                     if (placement == null || placement.targetPrefab == null) continue;
 
-                    var instance = Instantiate(placement.targetPrefab, placement.position, Quaternion.identity, levelRoot);
+                    var instance = Instantiate(
+                        placement.targetPrefab,
+                        placement.position,
+                        Quaternion.Euler(placement.eulerRotation),
+                        levelRoot);
                     spawnedObjects.Add(instance);
 
                 // Put spawned rigidbodies to sleep immediately, before they can take a single physics
