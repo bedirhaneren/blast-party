@@ -19,6 +19,8 @@ namespace Game.UI
         [SerializeField] RectTransform objectTransform;
         [SerializeField] Image objectImage;
         [SerializeField] TMP_Text objectNameText;
+        [Tooltip("One line on what the object does. Hidden when the unlock has nothing to say.")]
+        [SerializeField] TMP_Text objectDescriptionText;
         [SerializeField] Button dismissButton;
 
         [Header("Gameplay lock")]
@@ -56,26 +58,26 @@ namespace Game.UI
 
         }
 
-        public bool ShowUnlockedObject(Sprite objectSprite, string objectName)
+        public bool ShowUnlockedObject(Sprite objectSprite, string objectName, string description = null)
         {
-            return ShowUnlockedObject(objectSprite, objectName, BuildObjectId(objectName));
+            return ShowUnlockedObject(objectSprite, objectName, BuildObjectId(objectName), description);
         }
 
-        public bool ShowUnlockedObjectEveryTime(Sprite objectSprite, string objectName)
+        public bool ShowUnlockedObjectEveryTime(Sprite objectSprite, string objectName, string description = null)
         {
-            return Show(objectSprite, objectName, null);
+            return Show(objectSprite, objectName, null, description);
         }
 
-        public bool ShowUnlockedObject(Sprite objectSprite, string objectName, string objectId)
+        public bool ShowUnlockedObject(Sprite objectSprite, string objectName, string objectId, string description = null)
         {
             string key = PrefsPrefix + BuildObjectId(objectId);
             if (PlayerPrefs.GetInt(key, 0) == 1)
                 return false;
 
-            return Show(objectSprite, objectName, key);
+            return Show(objectSprite, objectName, key, description);
         }
 
-        bool Show(Sprite objectSprite, string objectName, string prefsKey)
+        bool Show(Sprite objectSprite, string objectName, string prefsKey, string description)
         {
             if (objectSprite == null || string.IsNullOrWhiteSpace(objectName) || showing)
                 return false;
@@ -85,6 +87,13 @@ namespace Game.UI
             objectImage.sprite = objectSprite;
             objectImage.preserveAspect = true;
             objectNameText.text = objectName;
+
+            if (objectDescriptionText != null)
+            {
+                bool described = !string.IsNullOrWhiteSpace(description);
+                objectDescriptionText.gameObject.SetActive(described);
+                if (described) objectDescriptionText.text = description;
+            }
 
             gameObject.SetActive(true);
             LockGameplay();

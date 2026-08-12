@@ -11,6 +11,8 @@ namespace Game.UI
         {
             public string objectId;
             public string objectName;
+            [Tooltip("One line on what the object does. Left blank the popup just shows the name.")]
+            [TextArea] public string description;
             [Min(1)] public int unlockLevelId = 1;
             public Sprite sprite;
             public bool showEveryTime;
@@ -51,9 +53,9 @@ namespace Game.UI
                     continue;
 
                 if (definition.showEveryTime)
-                    popup.ShowUnlockedObjectEveryTime(definition.sprite, definition.objectName);
+                    popup.ShowUnlockedObjectEveryTime(definition.sprite, definition.objectName, definition.description);
                 else
-                    popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId);
+                    popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId, definition.description);
 
                 break;
             }

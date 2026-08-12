@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_022
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
   levelId: 22
-  levelName: "\xC7ifte Fitil"
+  levelName: Twin Fuses
   shotLimit: 16
   starThresholds: 000000000400000007000000
   targetPlacements:

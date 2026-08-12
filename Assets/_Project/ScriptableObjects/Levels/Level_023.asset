@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_023
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
   levelId: 23
-  levelName: Zincir
+  levelName: Chain Reaction
   shotLimit: 18
   starThresholds: 000000000400000008000000
   targetPlacements:

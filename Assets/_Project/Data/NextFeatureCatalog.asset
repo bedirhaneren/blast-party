@@ -14,17 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.UI::Game.UI.NextFeatureCatalog
   entries:
   - unlockLevelId: 3
-    displayName: ?
+    displayName: '?'
     icon: {fileID: 0}
   - unlockLevelId: 5
-    displayName: ?
+    displayName: '?'
     icon: {fileID: 0}
   - unlockLevelId: 8
-    displayName: ?
+    displayName: '?'
     icon: {fileID: 0}
   - unlockLevelId: 10
-    displayName: ?
+    displayName: '?'
     icon: {fileID: 0}
   - unlockLevelId: 16
-    displayName: ?
+    displayName: '?'
+    icon: {fileID: 0}
+  - unlockLevelId: 21
+    displayName: '?'
     icon: {fileID: 0}

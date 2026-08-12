@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_024
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
   levelId: 24
-  levelName: Kule ve Bomba
+  levelName: Tower and Fuse
   shotLimit: 16
   starThresholds: 000000000400000007000000
   targetPlacements:

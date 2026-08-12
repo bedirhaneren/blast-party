@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_021
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.LevelDataSO
   levelId: 21
-  levelName: Fitil
+  levelName: Fuse
   shotLimit: 14
   starThresholds: 000000000400000006000000
   targetPlacements:
