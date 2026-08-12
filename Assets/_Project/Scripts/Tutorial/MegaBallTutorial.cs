@@ -28,6 +28,8 @@ namespace Game.Tutorials
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] PowerUpDefinitionSO megaBall;
+        [Tooltip("Enable for timed power-ups that activate immediately when their slot is tapped.")]
+        [SerializeField] bool activatesImmediately;
         [SerializeField] AimInputController aimInputController;
         [SerializeField] LaunchController launchController;
         [SerializeField] Camera gameplayCamera;
@@ -57,6 +59,8 @@ namespace Game.Tutorials
         [Header("Presentation")]
         [SerializeField, Range(0f, 0.95f)] float overlayOpacity = 0.72f;
         [SerializeField] Vector2 bubbleOffset = new Vector2(0f, 210f);
+        [Tooltip("Separate offset for the aiming/firing steps so the moving hand stays below the copy.")]
+        [SerializeField] Vector2 firingBubbleOffset = new Vector2(0f, 430f);
         [Tooltip("The first step points at a slot near the screen edge, so the bubble slides back " +
                  "inside rather than hanging off it.")]
         [SerializeField, Min(0f)] float bubbleEdgeMargin = 28f;
@@ -132,6 +136,11 @@ namespace Game.Tutorials
 
         void HandleLevelLoaded(LevelDataSO level)
         {
+            bool wasRunning = beginRoutine != null ||
+                              CurrentStep == Step.TapPowerUp ||
+                              CurrentStep == Step.Aim ||
+                              CurrentStep == Step.Release;
+
             if (beginRoutine != null)
             {
                 StopCoroutine(beginRoutine);
@@ -140,8 +149,13 @@ namespace Game.Tutorials
 
             CurrentStep = Step.None;
             aimTarget = null;
-            SuspendAiming(false);
-            if (root != null) root.SetActive(false);
+            // Multiple power-up tutorials share the same presentation objects. Only the
+            // tutorial that actually owned the previous step may release input or hide them.
+            if (wasRunning)
+            {
+                SuspendAiming(false);
+                if (root != null) root.SetActive(false);
+            }
 
             if (level == null || level.levelId != megaBall.unlockLevelId) return;
 
@@ -207,7 +221,9 @@ namespace Game.Tutorials
             // The slot can be armed by tapping it directly, so watch for that rather than relying on
             // the button to tell us. Tapping it a second time disarms it, which puts the tutorial -
             // and the block on shooting - back to the first step.
-            bool armed = powerUpManager.SelectedPowerUp == megaBall;
+            bool armed = activatesImmediately
+                ? powerUpManager.SelectedPowerUp == megaBall || powerUpManager.IsActive(megaBall)
+                : powerUpManager.SelectedPowerUp == megaBall;
             if (CurrentStep == Step.TapPowerUp && armed)
                 EnterStep(Step.Aim);
             else if (CurrentStep != Step.TapPowerUp && !armed)
@@ -278,8 +294,19 @@ namespace Game.Tutorials
 
         void LayOutAimStep()
         {
-            bubble.anchoredPosition = BubblePosition(cannonCanvasPosition);
+            bubble.anchoredPosition = BubblePosition(cannonCanvasPosition, firingBubbleOffset);
             if (CurrentStep != Step.Aim) return;
+
+            if (activatesImmediately)
+            {
+                // Unlimited Shots is about quickly choosing different firing directions, not
+                // lining up one prescribed target. Sweep the hand left and right over the board.
+                float sweep = Mathf.Sin(animationClock * Mathf.PI * 1.35f);
+                float halfWidth = Mathf.Min(canvasRect.rect.width * 0.3f, 300f);
+                hand.anchoredPosition = cannonCanvasPosition +
+                                        new Vector2(sweep * halfWidth, 185f);
+                return;
+            }
 
             float travel = Mathf.Max(0.2f, dragDuration);
             float cycle = travel + dragPause * 2f;
@@ -295,7 +322,12 @@ namespace Game.Tutorials
 
         Vector2 BubblePosition(Vector2 anchor)
         {
-            Vector2 position = anchor + bubbleOffset;
+            return BubblePosition(anchor, bubbleOffset);
+        }
+
+        Vector2 BubblePosition(Vector2 anchor, Vector2 offset)
+        {
+            Vector2 position = anchor + offset;
             float limit = Mathf.Max(0f,
                 canvasRect.rect.width * 0.5f - bubble.rect.width * 0.5f - bubbleEdgeMargin);
             position.x = Mathf.Clamp(position.x, -limit, limit);

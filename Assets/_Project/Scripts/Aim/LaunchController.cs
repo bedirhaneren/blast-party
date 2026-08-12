@@ -37,6 +37,7 @@ namespace Game.Gameplay
         public bool CanLaunchWithoutShots =>
             powerUpManager != null && powerUpManager.IsUnlimitedNormalShotsActive;
         public bool LastLaunchConsumesShot { get; private set; } = true;
+        public PowerUpDefinitionSO LastLaunchedPowerUp { get; private set; }
 
         void Awake()
         {
@@ -96,6 +97,7 @@ namespace Game.Gameplay
             var velocity = targetDirection * shotSpeed;
 
             GameObject prefabToUse = projectilePrefab;
+            LastLaunchedPowerUp = powerUpManager != null ? powerUpManager.SelectedPowerUp : null;
             if (powerUpManager != null)
                 prefabToUse = powerUpManager.ConsumeSelectedProjectile(projectilePrefab);
 

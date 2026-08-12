@@ -89,7 +89,10 @@ namespace Game.Gameplay
 
             if (powerUp.effectType == PowerUpEffectType.UnlimitedNormalShots)
             {
-                ActivateTimedPowerUp(powerUp);
+                // Arm the timed effect first. Its countdown starts on the player's first actual
+                // shot, so time spent reading a tutorial or lining up the cannon is never wasted.
+                if (ActiveTimedPowerUp != null) return;
+                SelectedPowerUp = SelectedPowerUp == powerUp ? null : powerUp;
                 return;
             }
 
@@ -104,6 +107,13 @@ namespace Game.Gameplay
                 return defaultProjectile;
 
             if (SelectedPowerUp == null) return defaultProjectile;
+
+            if (SelectedPowerUp.effectType == PowerUpEffectType.UnlimitedNormalShots)
+            {
+                var timedPowerUp = SelectedPowerUp;
+                ActivateTimedPowerUp(timedPowerUp);
+                return defaultProjectile;
+            }
 
             var prefab = SelectedPowerUp.projectilePrefabOverride;
             if (remainingCharges.ContainsKey(SelectedPowerUp.powerUpId))

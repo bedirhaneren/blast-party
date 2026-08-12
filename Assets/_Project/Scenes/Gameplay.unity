@@ -9239,6 +9239,7 @@ GameObject:
   - component: {fileID: 1360610985}
   - component: {fileID: 1360610984}
   - component: {fileID: 1360610986}
+  - component: {fileID: 1360610987}
   m_Layer: 0
   m_Name: TutorialSystem
   m_TagString: Untagged
@@ -9308,6 +9309,7 @@ MonoBehaviour:
   levelLoader: {fileID: 1848317234}
   powerUpManager: {fileID: 1848317236}
   megaBall: {fileID: 11400000, guid: 5963c9df1b3c3784395f5e5b470d47b3, type: 2}
+  activatesImmediately: 0
   aimInputController: {fileID: 1968048340}
   launchController: {fileID: 1968048341}
   gameplayCamera: {fileID: 1451781059}
@@ -9327,6 +9329,51 @@ MonoBehaviour:
     in one shot.
   overlayOpacity: 0.72
   bubbleOffset: {x: 0, y: 210}
+  firingBubbleOffset: {x: 0, y: 430}
+  bubbleEdgeMargin: 28
+  tapPeriod: 1.1
+  tapTravel: 26
+  dragDuration: 1.25
+  dragPause: 0.3
+  handStartOffset: 42
+  glowPulseSpeed: 2.4
+  glowScaleRange: {x: 0.9, y: 1.1}
+--- !u!114 &1360610987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360610983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a520e2c554fc974faec4affe8c227aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Tutorials.MegaBallTutorial
+  levelLoader: {fileID: 1848317234}
+  powerUpManager: {fileID: 1848317236}
+  megaBall: {fileID: 11400000, guid: aa71070508f9fed44bd5c6cd93be8740, type: 2}
+  activatesImmediately: 1
+  aimInputController: {fileID: 1968048340}
+  launchController: {fileID: 1968048341}
+  gameplayCamera: {fileID: 1451781059}
+  powerUpSlot: {fileID: 920705055}
+  root: {fileID: 1619207987}
+  canvasRect: {fileID: 1656556432}
+  darkOverlay: {fileID: 2015390994}
+  spotlight: {fileID: 1741137164}
+  hand: {fileID: 1239077968}
+  bubble: {fileID: 1135691487}
+  caption: {fileID: 612902543}
+  description: {fileID: 915746747}
+  tapMessage: Tap Unlimited Shots!
+  aimMessage: Swipe left and right to fire!
+  releaseMessage: Release to fire!
+  megaBallDescription: Unlimited Shots lets you fire without consuming ammo for a
+    limited time.
+  overlayOpacity: 0.72
+  bubbleOffset: {x: 0, y: 210}
+  firingBubbleOffset: {x: 0, y: 430}
   bubbleEdgeMargin: 28
   tapPeriod: 1.1
   tapTravel: 26
@@ -10018,6 +10065,7 @@ GameObject:
   - component: {fileID: 1451781060}
   - component: {fileID: 1451781059}
   - component: {fileID: 1451781058}
+  - component: {fileID: 1451781061}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -10099,6 +10147,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1451781061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451781057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32f432261d39857439ed2684399aa367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.MegaBallCameraFeedback
+  gameplayCamera: {fileID: 1451781059}
+  powerUpManager: {fileID: 1848317236}
+  megaBall: {fileID: 11400000, guid: 5963c9df1b3c3784395f5e5b470d47b3, type: 2}
+  launchController: {fileID: 1968048341}
+  focusFovOffset: 4
+  focusSpeed: 8
+  shakeDuration: 0.28
+  shakeStrength: 0.13
+  shakeFrequency: 34
 --- !u!21 &1458504324
 Material:
   serializedVersion: 8

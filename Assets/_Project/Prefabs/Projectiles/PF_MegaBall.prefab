@@ -121,8 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f144f691950a1f49ac7cc54d2f674fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.AreaImpactForce
-  radius: 1.75
-  force: 4.5
+  radius: 2.5
+  force: 7.5
 --- !u!1 &3061502016570195729
 GameObject:
   m_ObjectHideFlags: 0
