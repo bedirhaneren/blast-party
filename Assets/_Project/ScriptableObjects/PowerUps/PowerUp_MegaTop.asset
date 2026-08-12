@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PowerUp_MegaTop
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.PowerUpDefinitionSO
   powerUpId: mega_top
-  displayName: Mega Top
-  unlockLevelId: 2
+  displayName: Mega Ball
+  unlockLevelId: 8
   projectilePrefabOverride: {fileID: 1672058653256567713, guid: f792eb2f465ac1a4f914a674eb9008d7, type: 3}
   chargesPerLevel: 1

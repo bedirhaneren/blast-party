@@ -36,8 +36,10 @@ namespace Game.Gameplay
         {
             if (powerUp == null) return false;
             if (powerUp.unlockLevelId <= 0) return true;
+            // A power-up belongs to its introduction level, so it becomes usable as soon as
+            // that level is unlocked (after clearing the previous one), not after beating it.
             return ServiceLocator.TryGet<ProgressionManager>(out var progression) &&
-                   progression.IsCompleted(powerUp.unlockLevelId);
+                   progression.IsUnlocked(powerUp.unlockLevelId);
         }
 
         public int GetRemainingCharges(PowerUpDefinitionSO powerUp)

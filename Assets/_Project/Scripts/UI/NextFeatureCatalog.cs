@@ -67,7 +67,10 @@ namespace Game.UI
             result.valid = true;
             result.icon = next.icon;
             result.displayName = next.displayName;
-            result.progress = Mathf.Clamp01((clearedLevelId - previousLevel) / (float)span);
+            // The win screen is shown after a level has been cleared, so include the next step
+            // the player has just unlocked. This lets the bar reach 100% on the win immediately
+            // before the feature's introduction level.
+            result.progress = Mathf.Clamp01((clearedLevelId - previousLevel + 1) / (float)span);
             return result;
         }
     }

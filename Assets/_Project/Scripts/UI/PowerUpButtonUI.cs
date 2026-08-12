@@ -22,6 +22,9 @@ namespace Game.UI
         [SerializeField] TMP_Text countText;
         [SerializeField] GameObject activeTimerRoot;
         [SerializeField] TMP_Text activeTimerText;
+        [Header("Locked state")]
+        [SerializeField] GameObject lockedOverlay;
+        [SerializeField] TMP_Text unlockLevelText;
 
         [Header("State tints")]
         [SerializeField] Color readyTint = Color.white;
@@ -126,6 +129,14 @@ namespace Game.UI
 
         void ApplyState(SlotState state)
         {
+            bool locked = state == SlotState.Locked;
+            if (lockedOverlay != null) lockedOverlay.SetActive(locked);
+            if (unlockLevelText != null)
+            {
+                unlockLevelText.gameObject.SetActive(locked);
+                if (locked) unlockLevelText.text = "LVL " + powerUp.unlockLevelId;
+            }
+
             switch (state)
             {
                 case SlotState.Locked:

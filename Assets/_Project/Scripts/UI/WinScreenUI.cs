@@ -20,9 +20,10 @@ namespace Game.UI
                  "%0 is worse than no section at all.")]
         [SerializeField] GameObject featureTitle;
         [SerializeField] GameObject featureArea;
+        [Tooltip("Vertical Filled image over the empty plate; its fillAmount is the percentage.")]
+        [SerializeField] Image featureBarFill;
+        [Tooltip("Optional picture of what is coming, drawn over the bar. Hidden when the level has none.")]
         [SerializeField] Image featureIcon;
-        [Tooltip("Stands in for a feature that has no art yet.")]
-        [SerializeField] Sprite lockedFeatureSprite;
         [SerializeField] TMP_Text featureNameText;
 
         [Header("Animation")]
@@ -46,13 +47,14 @@ namespace Game.UI
 
             if (hasNextFeature)
             {
-                float normalizedProgress = progress > 1f ? progress / 100f : progress;
-                progressText.text = "%" + Mathf.RoundToInt(Mathf.Clamp01(normalizedProgress) * 100f);
+                float normalizedProgress = Mathf.Clamp01(progress > 1f ? progress / 100f : progress);
+                progressText.text = "%" + Mathf.RoundToInt(normalizedProgress * 100f);
+                if (featureBarFill != null) featureBarFill.fillAmount = normalizedProgress;
 
                 if (featureIcon != null)
                 {
-                    featureIcon.sprite = nextFeatureIcon != null ? nextFeatureIcon : lockedFeatureSprite;
-                    featureIcon.enabled = featureIcon.sprite != null;
+                    featureIcon.gameObject.SetActive(nextFeatureIcon != null);
+                    if (nextFeatureIcon != null) featureIcon.sprite = nextFeatureIcon;
                 }
 
                 if (featureNameText != null)
