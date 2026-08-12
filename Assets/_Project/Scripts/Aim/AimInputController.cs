@@ -9,6 +9,13 @@ namespace Game.Gameplay
     {
         public event Action OnAimInteractionStarted;
 
+        /// <summary>
+        /// While set, taps are ignored so no shot can be fired. The Mega Ball tutorial holds this
+        /// until the player has armed the power-up, which is the whole point of that level.
+        /// Whoever sets it is responsible for clearing it.
+        /// </summary>
+        public bool AimingSuspended { get; set; }
+
         [SerializeField] LaunchController launchController;
         [SerializeField] ShotCounter shotCounter;
         [SerializeField] Camera aimCamera;
@@ -43,7 +50,7 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (resolvedCamera == null) return;
+            if (resolvedCamera == null || AimingSuspended) return;
 
             if (!TryGetPrimaryPress(out var screenPos, out int pointerId)) return;
 

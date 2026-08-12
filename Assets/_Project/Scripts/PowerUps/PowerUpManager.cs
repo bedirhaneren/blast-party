@@ -9,6 +9,9 @@ namespace Game.Gameplay
     public class PowerUpManager : MonoBehaviour
     {
         [SerializeField] PowerUpDefinitionSO[] allPowerUps;
+        [Tooltip("A power-up belongs to its introduction level onwards, so the slot needs to know " +
+                 "which level is being played, not just how far the player has got.")]
+        [SerializeField] LevelLoader levelLoader;
 
         public PowerUpDefinitionSO SelectedPowerUp { get; private set; }
         public PowerUpDefinitionSO ActiveTimedPowerUp { get; private set; }
@@ -36,8 +39,18 @@ namespace Game.Gameplay
         {
             if (powerUp == null) return false;
             if (powerUp.unlockLevelId <= 0) return true;
-            // A power-up belongs to its introduction level, so it becomes usable as soon as
-            // that level is unlocked (after clearing the previous one), not after beating it.
+
+            // Tied to the level being played rather than to progress: replaying an earlier level
+            // shows the slot locked again, so the level that teaches the power-up stays the first
+            // place it can ever be used. Locked until the level is known, or a player who is past
+            // the unlock flashes an open slot on the first frame of an earlier level.
+            if (levelLoader != null)
+            {
+                var level = levelLoader.CurrentLevel;
+                return level != null && level.levelId >= powerUp.unlockLevelId;
+            }
+
+            // No level context at all (menus, tests): fall back to how far the player has reached.
             return ServiceLocator.TryGet<ProgressionManager>(out var progression) &&
                    progression.IsUnlocked(powerUp.unlockLevelId);
         }
