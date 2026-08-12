@@ -22,3 +22,9 @@ MonoBehaviour:
   - unlockLevelId: 8
     displayName: ?
     icon: {fileID: 0}
+  - unlockLevelId: 10
+    displayName: ?
+    icon: {fileID: 0}
+  - unlockLevelId: 16
+    displayName: ?
+    icon: {fileID: 0}
