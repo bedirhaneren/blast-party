@@ -22,6 +22,8 @@ namespace Game.UI
         [SerializeField] TMP_Text countText;
         [SerializeField] GameObject activeTimerRoot;
         [SerializeField] TMP_Text activeTimerText;
+        [Tooltip("Radial Filled image that drains with the remaining time. Optional.")]
+        [SerializeField] Image activeTimerFill;
         [Header("Locked state")]
         [SerializeField] GameObject lockedOverlay;
         [SerializeField] TMP_Text unlockLevelText;
@@ -97,9 +99,15 @@ namespace Game.UI
 
             if (showActiveTimer)
             {
-                activeTimerText.text =
-                    $"<size=52%><b>SINIRSIZ ATIŞ</b></size>\n" +
-                    $"<b>{powerUpManager.ActiveTimeRemaining:0.0}</b><size=42%> SN</size>";
+                // The panel carries the power-up's name itself, so only the countdown is driven here.
+                activeTimerText.text = $"{powerUpManager.ActiveTimeRemaining:0.0}<size=54%> SN</size>";
+
+                if (activeTimerFill != null)
+                {
+                    activeTimerFill.fillAmount = powerUp.duration > 0f
+                        ? Mathf.Clamp01(powerUpManager.ActiveTimeRemaining / powerUp.duration)
+                        : 0f;
+                }
             }
 
             if (state == SlotState.Armed || state == SlotState.Active)
