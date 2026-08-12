@@ -4058,7 +4058,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -10066,6 +10066,7 @@ GameObject:
   - component: {fileID: 1451781059}
   - component: {fileID: 1451781058}
   - component: {fileID: 1451781061}
+  - component: {fileID: 1451781062}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -10168,6 +10169,19 @@ MonoBehaviour:
   shakeDuration: 0.28
   shakeStrength: 0.13
   shakeFrequency: 34
+--- !u!114 &1451781062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451781057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9de8d213e8e67e4693a13db634fbe43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.CameraShaker
+  frequency: 30
 --- !u!21 &1458504324
 Material:
   serializedVersion: 8
@@ -13241,6 +13255,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8cd18885c79ac9842b766b37a2de7b9d, type: 2}
   - {fileID: 11400000, guid: 5e7072f6209b59e4ca624426fbc6aed7, type: 2}
   - {fileID: 11400000, guid: f69961609a3bae947a613953daf88c91, type: 2}
+  - {fileID: 11400000, guid: 2087b06655df58042bdc108c3a2665c9, type: 2}
+  - {fileID: 11400000, guid: b3c384c5f7f232140b5b8dd3ec9a5800, type: 2}
+  - {fileID: 11400000, guid: a56d46da059c974439555336596d95e5, type: 2}
+  - {fileID: 11400000, guid: 499730d76952c7f40a25a0b33ae8b021, type: 2}
+  - {fileID: 11400000, guid: fa5d63ffad09b83478d15eeeb9b9edd1, type: 2}
 --- !u!114 &1848317236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14622,6 +14641,7 @@ MonoBehaviour:
   backgrounds:
   - {fileID: 2800000, guid: 9f7584d3d6847244dafb5fea0b81d8db, type: 3}
   - {fileID: 2800000, guid: d9ca706292645a04e954f5baf3f49ce7, type: 3}
+  - {fileID: 2800000, guid: 886cda9007d52444eaacf3dc74e9a510, type: 3}
   levelsPerTheme: 10
   tableRoot: {fileID: 614475546}
   tableOffsetStartLevel: 11

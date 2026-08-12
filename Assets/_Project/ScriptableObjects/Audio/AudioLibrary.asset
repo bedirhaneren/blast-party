@@ -23,3 +23,4 @@ MonoBehaviour:
   glassBreakClip: {fileID: 8300000, guid: 540b655a4e5cba14295911a7889a9ad5, type: 3}
   iceBreakClip: {fileID: 8300000, guid: cb20a64b027bfdd43952e719669a6b41, type: 3}
   woodBreakClip: {fileID: 8300000, guid: af2279c72c9aa394f84170bf8545e176, type: 3}
+  explosionClip: {fileID: 8300000, guid: cc7a03c5df037af4ca545c3c34631e23, type: 3}

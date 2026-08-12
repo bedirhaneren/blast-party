@@ -769,6 +769,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8cd18885c79ac9842b766b37a2de7b9d, type: 2}
   - {fileID: 11400000, guid: 5e7072f6209b59e4ca624426fbc6aed7, type: 2}
   - {fileID: 11400000, guid: f69961609a3bae947a613953daf88c91, type: 2}
+  - {fileID: 11400000, guid: 2087b06655df58042bdc108c3a2665c9, type: 2}
+  - {fileID: 11400000, guid: b3c384c5f7f232140b5b8dd3ec9a5800, type: 2}
+  - {fileID: 11400000, guid: a56d46da059c974439555336596d95e5, type: 2}
+  - {fileID: 11400000, guid: 499730d76952c7f40a25a0b33ae8b021, type: 2}
+  - {fileID: 11400000, guid: fa5d63ffad09b83478d15eeeb9b9edd1, type: 2}
   buttonContainer: {fileID: 779771495}
   buttonPrefab: {fileID: 4400891527979750207, guid: e9e90c714eaaca84a96242bf3d9e79f3, type: 3}
 --- !u!114 &1096051329

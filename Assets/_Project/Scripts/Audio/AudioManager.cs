@@ -113,6 +113,7 @@ namespace Game.Gameplay
         public void PlayLevelLost() => PlaySfx(library != null ? library.levelLostClip : null);
         public void PlayPowerUpUse() => PlaySfx(library != null ? library.powerUpUseClip : null);
         public void PlayUiClick() => PlaySfx(library != null ? library.uiClickClip : null);
+        public void PlayExplosion() => PlaySfx(library != null ? library.explosionClip : null);
         public void PlayBreak(TargetBreakSound sound)
         {
             if (library == null) return;

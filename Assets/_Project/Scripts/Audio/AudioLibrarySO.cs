@@ -17,5 +17,6 @@ namespace Game.Gameplay
         public AudioClip glassBreakClip;
         public AudioClip iceBreakClip;
         public AudioClip woodBreakClip;
+        public AudioClip explosionClip;
     }
 }
