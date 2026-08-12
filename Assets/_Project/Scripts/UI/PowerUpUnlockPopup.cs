@@ -10,7 +10,7 @@ namespace Game.UI
 
         public void Show(string powerUpName)
         {
-            messageText.text = powerUpName + " acildi!";
+            messageText.text = powerUpName + " unlocked!";
             panelRoot.SetActive(true);
         }
 

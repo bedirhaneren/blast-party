@@ -22,8 +22,52 @@ namespace Game.Gameplay
         [SerializeField] bool shrinkOnClear = true;
         [SerializeField] TargetBreakSound breakSound = TargetBreakSound.Wood;
 
+        [Header("Falling off the table")]
+        [Tooltip("The target leaves the table bounds while still level with the tabletop, so it " +
+                 "is only cleared once it has dropped to about this height - otherwise it pops " +
+                 "out of existence in mid-air.")]
+        [SerializeField] float clearBelowY = 0.5f;
+        [Tooltip("Beat spent resting on the floor before it goes.")]
+        [SerializeField] float settleDelay = 0.35f;
+        [Tooltip("Safety net for a target that never reaches the floor.")]
+        [SerializeField] float maxFallWait = 2f;
+
         Bounds clearedBounds;
         bool hasClearedBounds;
+        bool falling;
+
+        /// <summary>
+        /// Called when the target leaves the table. Every target counts towards finishing the
+        /// level, so anything that ends up on the floor has to clear itself - a jar that was
+        /// nudged off rather than hit would otherwise sit there and keep the level open forever.
+        /// </summary>
+        public void NotifyFellOff()
+        {
+            if (falling || IsCleared) return;
+            falling = true;
+            StartCoroutine(ClearAfterLanding());
+        }
+
+        protected bool IsFalling => falling;
+
+        IEnumerator ClearAfterLanding()
+        {
+            float t = 0f;
+            while (t < maxFallWait && transform.position.y > clearBelowY)
+            {
+                t += Time.deltaTime;
+                yield return null;
+            }
+
+            float settle = 0f;
+            while (settle < settleDelay)
+            {
+                settle += Time.deltaTime;
+                yield return null;
+            }
+
+            MarkCleared();
+        }
 
         protected virtual void Start()
         {

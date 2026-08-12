@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ses Efektleri
+  m_text: Sound Effects
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -323,7 +323,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "A\xC7IK"
+  m_text: ON
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -669,7 +669,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: AYARLAR
+  m_text: SETTINGS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -1049,7 +1049,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "M\xFCzik"
+  m_text: Music
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -1458,7 +1458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "A\xC7IK"
+  m_text: ON
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -1595,7 +1595,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "ANA MEN\xDC"
+  m_text: MAIN MENU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -1864,8 +1864,8 @@ MonoBehaviour:
   pauseWhileOpen: 1
   onColor: {r: 0.24, g: 0.76, b: 0.44, a: 1}
   offColor: {r: 0.34, g: 0.35, b: 0.42, a: 1}
-  onText: "A\xC7IK"
-  offText: KAPALI
+  onText: ON
+  offText: OFF
   popDuration: 0.18
 --- !u!1 &5535394276105715941
 GameObject:

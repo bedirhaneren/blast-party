@@ -34,8 +34,8 @@ namespace Game.UI
         [SerializeField] Color lostTitleColor = new Color(1f, 0.54f, 0.45f);
         [SerializeField] Color starEarnedColor = new Color(1f, 0.78f, 0.22f);
         [SerializeField] Color starEmptyColor = new Color(1f, 1f, 1f, 0.13f);
-        [SerializeField] string wonTitle = "KAZANDIN!";
-        [SerializeField] string lostTitle = "KAYBETTİN";
+        [SerializeField] string wonTitle = "YOU WIN!";
+        [SerializeField] string lostTitle = "YOU LOST";
 
         [Header("Feel")]
         [SerializeField] float cardPopDuration = 0.24f;

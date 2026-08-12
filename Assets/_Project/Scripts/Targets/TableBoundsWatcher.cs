@@ -12,7 +12,9 @@ namespace Game.Gameplay
 
         void OnTriggerExit(Collider other)
         {
-            var target = other.GetComponent<FallOffTarget>();
+            // Any target, not just the ones that clear by falling: a breakable jar knocked off
+            // the table without being struck used to survive on the floor and hold the level open.
+            var target = other.GetComponent<TargetBase>();
             if (target != null)
                 target.NotifyFellOff();
         }

@@ -2322,7 +2322,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0.9<size=54%> SN</size>
+  m_text: 0.9<size=54%> SEC</size>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -2534,7 +2534,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEKRAR DENE
+  m_text: TRY AGAIN
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -3415,7 +3415,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Mega Topa dokun!
+  m_text: Tap the Mega Ball!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5659,8 +5659,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Dev top, \xE7arpt\u0131\u011F\u0131 noktada geni\u015F bir alan\u0131
-    tek at\u0131\u015Fta temizler."
+  m_text: The giant ball clears a wide area around its impact point in one shot.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6340,7 +6339,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SINIRSIZ ATI\u015E"
+  m_text: UNLIMITED SHOTS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -6997,7 +6996,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: KAZANDIN!
+  m_text: YOU WIN!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8298,7 +8297,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Hedefleri temizlemek i\xE7in at\u0131\u015F\u0131n kalmad\u0131."
+  m_text: You ran out of shots before clearing all targets.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -9108,11 +9107,10 @@ MonoBehaviour:
   bubble: {fileID: 1135691487}
   caption: {fileID: 612902543}
   description: {fileID: 915746747}
-  tapMessage: Mega Topa dokun!
-  aimMessage: "Hedefe ni\u015Fan al!"
-  releaseMessage: "B\u0131rak ve ate\u015Fle!"
-  megaBallDescription: "Dev top, \xE7arpt\u0131\u011F\u0131 noktada geni\u015F bir
-    alan\u0131 tek at\u0131\u015Fta temizler."
+  tapMessage: Tap the Mega Ball!
+  aimMessage: Aim at the target!
+  releaseMessage: Release to fire!
+  megaBallDescription: The giant ball clears a wide area around its impact point in one shot.
   overlayOpacity: 0.72
   bubbleOffset: {x: 0, y: 210}
   bubbleEdgeMargin: 28
@@ -9562,8 +9560,8 @@ MonoBehaviour:
   lostTitleColor: {r: 1, g: 0.54, b: 0.45, a: 1}
   starEarnedColor: {r: 1, g: 0.78, b: 0.22, a: 1}
   starEmptyColor: {r: 1, g: 1, b: 1, a: 0.13}
-  wonTitle: KAZANDIN!
-  lostTitle: "KAYBETT\u0130N"
+  wonTitle: YOU WIN!
+  lostTitle: YOU LOST
   cardPopDuration: 0.24
   starDelay: 0.16
   starPopDuration: 0.3
@@ -9944,7 +9942,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "ATI\u015ELARIN B\u0130TT\u0130"
+  m_text: OUT OF SHOTS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -11820,7 +11818,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SONRAK\u0130"
+  m_text: NEXT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -12662,7 +12660,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "ANA MEN\xDC"
+  m_text: MAIN MENU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -12887,6 +12885,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0dd5226edf278b64aba52ad4a5b6cad0, type: 2}
   - {fileID: 11400000, guid: 569175df9ec8d8c4294bff5d622aace7, type: 2}
   - {fileID: 11400000, guid: 48f9ed661c59f534aa37948ea0235b91, type: 2}
+  - {fileID: 11400000, guid: 7c9967af46d6ddb4987fd215363e75ab, type: 2}
+  - {fileID: 11400000, guid: b05b02d066b5d814f87e0836e596c4e4, type: 2}
+  - {fileID: 11400000, guid: d49b0e9d6f94e344dab899a6fc5f8a82, type: 2}
+  - {fileID: 11400000, guid: 8cd18885c79ac9842b766b37a2de7b9d, type: 2}
+  - {fileID: 11400000, guid: 5e7072f6209b59e4ca624426fbc6aed7, type: 2}
+  - {fileID: 11400000, guid: f69961609a3bae947a613953daf88c91, type: 2}
 --- !u!114 &1848317236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13786,7 +13790,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEKRAR DENE
+  m_text: TRY AGAIN
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -14402,7 +14406,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SEV\u0130YELER"
+  m_text: LEVELS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -14695,8 +14699,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.3571429, z: 1}
+  m_Center: {x: 0, y: 0.17857143, z: 0}
 --- !u!4 &2053878119
 Transform:
   m_ObjectHideFlags: 0

@@ -39,8 +39,8 @@ namespace Game.UI
         [SerializeField] bool pauseWhileOpen = true;
         [SerializeField] Color onColor = new Color(0.24f, 0.76f, 0.44f);
         [SerializeField] Color offColor = new Color(0.34f, 0.35f, 0.42f);
-        [SerializeField] string onText = "AÇIK";
-        [SerializeField] string offText = "KAPALI";
+        [SerializeField] string onText = "ON";
+        [SerializeField] string offText = "OFF";
         [SerializeField] float popDuration = 0.18f;
 
         bool isOpen;

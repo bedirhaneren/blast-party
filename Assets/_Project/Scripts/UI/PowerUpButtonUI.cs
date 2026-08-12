@@ -100,7 +100,7 @@ namespace Game.UI
             if (showActiveTimer)
             {
                 // The panel carries the power-up's name itself, so only the countdown is driven here.
-                activeTimerText.text = $"{powerUpManager.ActiveTimeRemaining:0.0}<size=54%> SN</size>";
+                activeTimerText.text = $"{powerUpManager.ActiveTimeRemaining:0.0}<size=54%> SEC</size>";
 
                 if (activeTimerFill != null)
                 {

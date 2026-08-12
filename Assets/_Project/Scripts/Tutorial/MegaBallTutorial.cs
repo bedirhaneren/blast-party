@@ -47,12 +47,12 @@ namespace Game.Tutorials
         [SerializeField] TMP_Text description;
 
         [Header("Copy")]
-        [SerializeField] string tapMessage = "Mega Topa dokun!";
-        [SerializeField] string aimMessage = "Hedefe nişan al!";
-        [SerializeField] string releaseMessage = "Bırak ve ateşle!";
+        [SerializeField] string tapMessage = "Tap the Mega Ball!";
+        [SerializeField] string aimMessage = "Aim at the target!";
+        [SerializeField] string releaseMessage = "Release to fire!";
         [Tooltip("What the power-up actually does. Kept on screen through all three steps.")]
         [SerializeField, TextArea] string megaBallDescription =
-            "Dev top, çarptığı noktada geniş bir alanı tek atışta temizler.";
+            "The giant ball clears a wide area around its impact point in one shot.";
 
         [Header("Presentation")]
         [SerializeField, Range(0f, 0.95f)] float overlayOpacity = 0.72f;

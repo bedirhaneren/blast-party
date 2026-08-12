@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PowerUp_UnlimitedShots
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.PowerUpDefinitionSO
   powerUpId: unlimited_shots
-  displayName: "S\u0131n\u0131rs\u0131z At\u0131\u015F"
+  displayName: Unlimited Shots
   unlockLevelId: 0
   projectilePrefabOverride: {fileID: 0}
   chargesPerLevel: 1
