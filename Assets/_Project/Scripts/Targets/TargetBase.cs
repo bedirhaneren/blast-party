@@ -19,6 +19,9 @@ namespace Game.Gameplay
         [Tooltip("Off for targets that burst instead of shrinking away, such as breakable glass.")]
         [SerializeField] bool shrinkOnClear = true;
 
+        Bounds clearedBounds;
+        bool hasClearedBounds;
+
         protected virtual void Start()
         {
             TargetRegistry.Instance?.Register(this);
@@ -39,11 +42,41 @@ namespace Game.Gameplay
 
             SpawnClearEffect();
             OnCleared?.Invoke(this);
+            WakeNeighbours();
 
             if (shrinkOnClear)
                 StartCoroutine(ShrinkAndDestroy());
             else
                 Destroy(gameObject);
+        }
+
+        /// <summary>
+        /// Targets spawn asleep so the authored stack holds still, and clearing one shrinks its
+        /// collider away rather than removing it outright - neither of which PhysX treats as a
+        /// reason to wake the bodies that were resting on it. Without this the pieces above a
+        /// cleared target hang in mid-air.
+        /// </summary>
+        void WakeNeighbours()
+        {
+            // Captured on the first call: by the second the collider has shrunk to nothing and
+            // would no longer reach anything.
+            if (!hasClearedBounds)
+            {
+                var col = GetComponent<Collider>();
+                if (col == null) return;
+                clearedBounds = col.bounds;
+                hasClearedBounds = true;
+            }
+
+            var bounds = clearedBounds;
+            var hits = Physics.OverlapBox(bounds.center, bounds.extents + Vector3.one * 0.08f,
+                                          transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                var body = hit.attachedRigidbody;
+                if (body == null || body.gameObject == gameObject || body.isKinematic) continue;
+                body.WakeUp();
+            }
         }
 
         void SpawnClearEffect()
@@ -69,6 +102,8 @@ namespace Game.Gameplay
                 yield return null;
             }
 
+            // Again on the way out: anything that dozed off during the shrink still has to drop.
+            WakeNeighbours();
             Destroy(gameObject);
         }
     }
