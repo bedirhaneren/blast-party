@@ -18,5 +18,10 @@ namespace Game.Gameplay
         public AudioClip iceBreakClip;
         public AudioClip woodBreakClip;
         public AudioClip explosionClip;
+
+        [Header("Missile Mayhem")]
+        [Tooltip("Held while the rockets are in the air, then cut the moment they land.")]
+        public AudioClip rocketLaunchClip;
+        public AudioClip rocketExplosionClip;
     }
 }

@@ -50,6 +50,18 @@ namespace Game.Gameplay
 
         protected bool IsFalling => falling;
 
+        /// <summary>
+        /// Damage from an area effect such as Missile Mayhem. Targets here have no health - a hit
+        /// either clears them or it does not - so any damage above zero clears, and the amount is
+        /// carried for whatever health system comes later. Overridden by targets that do something
+        /// of their own when hit, such as a bomb going off.
+        /// </summary>
+        public virtual void TakeBlastDamage(float damage)
+        {
+            if (IsCleared || damage <= 0f) return;
+            MarkCleared();
+        }
+
         IEnumerator ClearAfterLanding()
         {
             float t = 0f;

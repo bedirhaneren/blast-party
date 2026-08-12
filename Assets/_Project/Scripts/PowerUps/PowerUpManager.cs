@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,6 +9,13 @@ namespace Game.Gameplay
 {
     public class PowerUpManager : MonoBehaviour
     {
+        /// <summary>
+        /// Raised when a TargetedStrike power-up is armed. Nothing is spent yet - the controller
+        /// that answers this takes over the screen and calls <see cref="ConsumeTargetedStrike"/>
+        /// only once the player has committed to a target.
+        /// </summary>
+        public event Action<PowerUpDefinitionSO> OnTargetedStrikeSelected;
+
         [SerializeField] PowerUpDefinitionSO[] allPowerUps;
         [Tooltip("A power-up belongs to its introduction level onwards, so the slot needs to know " +
                  "which level is being played, not just how far the player has got.")]
@@ -98,7 +106,39 @@ namespace Game.Gameplay
 
             if (ActiveTimedPowerUp != null) return;
 
+            if (powerUp.effectType == PowerUpEffectType.TargetedStrike)
+            {
+                // Re-tapping an armed strike does nothing: its controller already owns the input,
+                // and cancelling half way through a lock-on is not a state worth supporting.
+                if (SelectedPowerUp == powerUp) return;
+
+                SelectedPowerUp = powerUp;
+                OnTargetedStrikeSelected?.Invoke(powerUp);
+                return;
+            }
+
             SelectedPowerUp = SelectedPowerUp == powerUp ? null : powerUp;
+        }
+
+        /// <summary>Drops the armed power-up without spending a charge.</summary>
+        public void ClearSelection()
+        {
+            SelectedPowerUp = null;
+        }
+
+        /// <summary>
+        /// Spends one charge of a TargetedStrike. Separate from
+        /// <see cref="ConsumeSelectedProjectile"/> because a strike never reaches the cannon.
+        /// </summary>
+        public void ConsumeTargetedStrike(PowerUpDefinitionSO powerUp)
+        {
+            if (powerUp == null || powerUp.effectType != PowerUpEffectType.TargetedStrike) return;
+
+            if (remainingCharges.ContainsKey(powerUp.powerUpId))
+                remainingCharges[powerUp.powerUpId] = Mathf.Max(0, remainingCharges[powerUp.powerUpId] - 1);
+
+            if (ServiceLocator.TryGet<AudioManager>(out var audio))
+                audio.PlayPowerUpUse();
         }
 
         public GameObject ConsumeSelectedProjectile(GameObject defaultProjectile)
@@ -107,6 +147,11 @@ namespace Game.Gameplay
                 return defaultProjectile;
 
             if (SelectedPowerUp == null) return defaultProjectile;
+
+            // A strike never leaves the cannon. Should a shot get through anyway, it fires an
+            // ordinary ball and the armed strike is left alone for its controller to finish.
+            if (SelectedPowerUp.effectType == PowerUpEffectType.TargetedStrike)
+                return defaultProjectile;
 
             if (SelectedPowerUp.effectType == PowerUpEffectType.UnlimitedNormalShots)
             {

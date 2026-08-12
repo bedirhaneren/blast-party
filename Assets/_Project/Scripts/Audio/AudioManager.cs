@@ -12,6 +12,11 @@ namespace Game.Gameplay
 
         AudioSource musicSource;
         AudioSource sfxSource;
+        /// <summary>
+        /// For sounds that have to be held and then cut on cue - the missile flight, for one.
+        /// PlayOneShot cannot be stopped once fired, so those need a source of their own.
+        /// </summary>
+        AudioSource sustainedSfxSource;
         AudioSettingsData settings;
 
         const int MaxConcurrentInstancesPerClip = 3;
@@ -30,6 +35,10 @@ namespace Game.Gameplay
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.loop = false;
             sfxSource.playOnAwake = false;
+
+            sustainedSfxSource = gameObject.AddComponent<AudioSource>();
+            sustainedSfxSource.loop = true;
+            sustainedSfxSource.playOnAwake = false;
 
             var saveSystem = ServiceLocator.Get<SaveSystem>();
             if (!saveSystem.TryLoad(SaveKey, out settings) || settings == null)
@@ -59,6 +68,10 @@ namespace Game.Gameplay
         public void SetSfxEnabled(bool isEnabled)
         {
             settings.sfxEnabled = isEnabled;
+
+            // A held sound would otherwise keep playing after the player turned sfx off.
+            if (!isEnabled) StopSustained();
+
             Save();
         }
 
@@ -114,6 +127,30 @@ namespace Game.Gameplay
         public void PlayPowerUpUse() => PlaySfx(library != null ? library.powerUpUseClip : null);
         public void PlayUiClick() => PlaySfx(library != null ? library.uiClickClip : null);
         public void PlayExplosion() => PlaySfx(library != null ? library.explosionClip : null);
+        public void PlayRocketExplosion() => PlaySfx(library != null ? library.rocketExplosionClip : null);
+
+        /// <summary>
+        /// Starts the missile flight sound and holds it. Loops, so the length of the clip does not
+        /// have to match the flight time. Always paired with <see cref="StopSustained"/>.
+        /// </summary>
+        public void PlayRocketLaunch() => PlaySustained(library != null ? library.rocketLaunchClip : null);
+
+        void PlaySustained(AudioClip clip)
+        {
+            if (!settings.sfxEnabled || clip == null || sustainedSfxSource == null) return;
+
+            sustainedSfxSource.clip = clip;
+            sustainedSfxSource.time = 0f;
+            sustainedSfxSource.Play();
+        }
+
+        /// <summary>Cuts whatever is being held. Safe to call when nothing is playing.</summary>
+        public void StopSustained()
+        {
+            if (sustainedSfxSource == null) return;
+            sustainedSfxSource.Stop();
+            sustainedSfxSource.clip = null;
+        }
         public void PlayBreak(TargetBreakSound sound)
         {
             if (library == null) return;

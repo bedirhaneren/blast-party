@@ -5,7 +5,12 @@ namespace Game.Gameplay
     public enum PowerUpEffectType
     {
         ProjectileOverride,
-        UnlimitedNormalShots
+        UnlimitedNormalShots,
+        /// <summary>
+        /// Fires nothing from the cannon. Arming it hands control to a separate controller that
+        /// asks the player to pick a target - Missile Mayhem.
+        /// </summary>
+        TargetedStrike
     }
 
     [CreateAssetMenu(fileName = "PowerUp_", menuName = "BlastParty/Power-Up Definition")]

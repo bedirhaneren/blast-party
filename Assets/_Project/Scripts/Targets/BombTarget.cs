@@ -68,6 +68,17 @@ namespace Game.Gameplay
             transform.localScale = restScale * Mathf.Lerp(1f, warnPulseScale, pulse);
         }
 
+        /// <summary>
+        /// A blast from something else sets the fuse off there and then instead of just clearing
+        /// the crate - catching a bomb in a missile strike should go off, not quietly vanish.
+        /// </summary>
+        public override void TakeBlastDamage(float damage)
+        {
+            if (detonated || IsCleared || damage <= 0f) return;
+            detonated = true;
+            Detonate();
+        }
+
         void HandleLaunched()
         {
             if (detonated || IsCleared) return;

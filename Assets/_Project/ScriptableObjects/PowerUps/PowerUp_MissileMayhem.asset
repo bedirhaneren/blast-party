@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 743de69753341ea468f0556dcd3906a1, type: 3}
+  m_Name: PowerUp_MissileMayhem
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.PowerUpDefinitionSO
+  powerUpId: missile_mayhem
+  displayName: Missile Mayhem
+  unlockLevelId: 22
+  projectilePrefabOverride: {fileID: 0}
+  chargesPerLevel: 1
+  effectType: 2
+  duration: 6

@@ -16,11 +16,13 @@ MonoBehaviour:
   launchClip: {fileID: 8300000, guid: 76c8e08aadd8f7e459aaaebdd008ab09, type: 3}
   impactClip: {fileID: 0}
   targetClearedClip: {fileID: 0}
-  levelWonClip: {fileID: 0}
-  levelLostClip: {fileID: 0}
+  levelWonClip: {fileID: 8300000, guid: d04da61e1de730f44bb81e59af67984a, type: 3}
+  levelLostClip: {fileID: 8300000, guid: 1383e68f7c6b7cf4f8b627e6cb092c4e, type: 3}
   powerUpUseClip: {fileID: 0}
   uiClickClip: {fileID: 0}
   glassBreakClip: {fileID: 8300000, guid: 540b655a4e5cba14295911a7889a9ad5, type: 3}
   iceBreakClip: {fileID: 8300000, guid: cb20a64b027bfdd43952e719669a6b41, type: 3}
   woodBreakClip: {fileID: 8300000, guid: af2279c72c9aa394f84170bf8545e176, type: 3}
   explosionClip: {fileID: 8300000, guid: cc7a03c5df037af4ca545c3c34631e23, type: 3}
+  rocketLaunchClip: {fileID: 8300000, guid: de7738d8c14212e4c8ae8f9b15e5f843, type: 3}
+  rocketExplosionClip: {fileID: 8300000, guid: 9708e2ff342457043a65e076a3097549, type: 3}
