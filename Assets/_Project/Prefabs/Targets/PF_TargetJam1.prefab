@@ -98,6 +98,7 @@ MonoBehaviour:
   clearShrinkDuration: 0.28
   clearEffectPrefab: {fileID: 3324486855099573852, guid: 06e2844bf23508349a67d7b85bef0a20, type: 3}
   shrinkOnClear: 0
+  breakSound: 1
   impactThreshold: 4.5
 --- !u!1001 &1246666711173634725
 PrefabInstance:

@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: AudioLibrary
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.AudioLibrarySO
   backgroundMusic: {fileID: 0}
-  launchClip: {fileID: 0}
+  launchClip: {fileID: 8300000, guid: 76c8e08aadd8f7e459aaaebdd008ab09, type: 3}
   impactClip: {fileID: 0}
   targetClearedClip: {fileID: 0}
   levelWonClip: {fileID: 0}
   levelLostClip: {fileID: 0}
   powerUpUseClip: {fileID: 0}
   uiClickClip: {fileID: 0}
+  glassBreakClip: {fileID: 8300000, guid: 540b655a4e5cba14295911a7889a9ad5, type: 3}
+  iceBreakClip: {fileID: 8300000, guid: cb20a64b027bfdd43952e719669a6b41, type: 3}
+  woodBreakClip: {fileID: 8300000, guid: af2279c72c9aa394f84170bf8545e176, type: 3}

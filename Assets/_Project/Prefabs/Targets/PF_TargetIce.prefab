@@ -98,6 +98,7 @@ MonoBehaviour:
   clearShrinkDuration: 0.12
   clearEffectPrefab: {fileID: 6314810123093661758, guid: b5a67576d52e8ad4d80e2725b4c80d4b, type: 3}
   shrinkOnClear: 0
+  breakSound: 2
   clearBelowY: 0.5
   settleDelay: 0.35
   maxFallWait: 2

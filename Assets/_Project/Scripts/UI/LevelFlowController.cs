@@ -12,6 +12,7 @@ namespace Game.UI
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] LevelResultPopup resultPopup;
         [SerializeField] WinScreenUI winScreen;
+        [SerializeField] LoseScreenUI loseScreen;
         [SerializeField] PowerUpUnlockPopup powerUpUnlockPopup;
         [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] NextFeatureCatalog nextFeatures;
@@ -67,7 +68,10 @@ namespace Game.UI
 
         void HandleLost()
         {
-            resultPopup.ShowLost();
+            if (loseScreen != null)
+                loseScreen.Show(levelLoader.CurrentLevel != null ? levelLoader.CurrentLevel.levelId : 1);
+            else
+                resultPopup.ShowLost();
         }
 
         public void LoadNextLevel()
@@ -78,6 +82,7 @@ namespace Game.UI
 
             resultPopup.Hide();
             if (winScreen != null) winScreen.Hide();
+            if (loseScreen != null) loseScreen.Hide();
             levelManager.ResetForNewLevel();
             if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(next);
@@ -88,6 +93,7 @@ namespace Game.UI
             var current = levelLoader.CurrentLevel;
             resultPopup.Hide();
             if (winScreen != null) winScreen.Hide();
+            if (loseScreen != null) loseScreen.Hide();
             levelManager.ResetForNewLevel();
             if (powerUpManager != null) powerUpManager.ResetForNewLevel();
             levelLoader.LoadLevel(current);
@@ -97,6 +103,7 @@ namespace Game.UI
         {
             resultPopup.Hide();
             if (winScreen != null) winScreen.Hide();
+            if (loseScreen != null) loseScreen.Hide();
             GameManager.Instance.GoToLevelSelect();
         }
     }

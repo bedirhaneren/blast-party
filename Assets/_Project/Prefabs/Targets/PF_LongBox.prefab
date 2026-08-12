@@ -98,9 +98,11 @@ MonoBehaviour:
   clearShrinkDuration: 0.28
   clearEffectPrefab: {fileID: 0}
   shrinkOnClear: 1
+  breakSound: 0
   clearBelowY: 0.5
   settleDelay: 0.35
   maxFallWait: 2
+  clearOnGroundCollision: 0
 --- !u!1 &3026031557345582902
 GameObject:
   m_ObjectHideFlags: 0

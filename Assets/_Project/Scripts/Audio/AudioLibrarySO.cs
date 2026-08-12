@@ -13,5 +13,9 @@ namespace Game.Gameplay
         public AudioClip levelLostClip;
         public AudioClip powerUpUseClip;
         public AudioClip uiClickClip;
+        [Header("Gameplay material sounds")]
+        public AudioClip glassBreakClip;
+        public AudioClip iceBreakClip;
+        public AudioClip woodBreakClip;
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Game.Core;
 
@@ -12,6 +13,10 @@ namespace Game.Gameplay
         AudioSource musicSource;
         AudioSource sfxSource;
         AudioSettingsData settings;
+
+        const int MaxConcurrentInstancesPerClip = 3;
+        readonly Dictionary<AudioClip, List<double>> activeClipEndTimes =
+            new Dictionary<AudioClip, List<double>>();
 
         public bool MusicEnabled => settings.musicEnabled;
         public bool SfxEnabled => settings.sfxEnabled;
@@ -78,6 +83,26 @@ namespace Game.Gameplay
         void PlaySfx(AudioClip clip)
         {
             if (!settings.sfxEnabled || clip == null) return;
+
+            double now = AudioSettings.dspTime;
+            if (!activeClipEndTimes.TryGetValue(clip, out var endTimes))
+            {
+                endTimes = new List<double>(MaxConcurrentInstancesPerClip);
+                activeClipEndTimes.Add(clip, endTimes);
+            }
+
+            // Remove instances whose playback window has elapsed. A new call may overlap the
+            // previous ones, but the fourth simultaneous copy of the same clip is suppressed.
+            for (int i = endTimes.Count - 1; i >= 0; i--)
+            {
+                if (endTimes[i] <= now)
+                    endTimes.RemoveAt(i);
+            }
+
+            if (endTimes.Count >= MaxConcurrentInstancesPerClip)
+                return;
+
+            endTimes.Add(now + clip.length);
             sfxSource.PlayOneShot(clip);
         }
 
@@ -88,5 +113,15 @@ namespace Game.Gameplay
         public void PlayLevelLost() => PlaySfx(library != null ? library.levelLostClip : null);
         public void PlayPowerUpUse() => PlaySfx(library != null ? library.powerUpUseClip : null);
         public void PlayUiClick() => PlaySfx(library != null ? library.uiClickClip : null);
+        public void PlayBreak(TargetBreakSound sound)
+        {
+            if (library == null) return;
+            switch (sound)
+            {
+                case TargetBreakSound.Glass: PlaySfx(library.glassBreakClip); break;
+                case TargetBreakSound.Ice: PlaySfx(library.iceBreakClip); break;
+                default: PlaySfx(library.woodBreakClip); break;
+            }
+        }
     }
 }

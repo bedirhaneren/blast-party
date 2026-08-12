@@ -5,6 +5,8 @@ using Game.Core;
 
 namespace Game.Gameplay
 {
+    public enum TargetBreakSound { Wood, Glass, Ice }
+
     public abstract class TargetBase : MonoBehaviour
     {
         public event Action<TargetBase> OnCleared;
@@ -18,6 +20,7 @@ namespace Game.Gameplay
         [SerializeField] GameObject clearEffectPrefab;
         [Tooltip("Off for targets that burst instead of shrinking away, such as breakable glass.")]
         [SerializeField] bool shrinkOnClear = true;
+        [SerializeField] TargetBreakSound breakSound = TargetBreakSound.Wood;
 
         Bounds clearedBounds;
         bool hasClearedBounds;
@@ -38,7 +41,7 @@ namespace Game.Gameplay
             IsCleared = true;
 
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
-                audio.PlayTargetCleared();
+                audio.PlayBreak(breakSound);
 
             SpawnClearEffect();
             OnCleared?.Invoke(this);
