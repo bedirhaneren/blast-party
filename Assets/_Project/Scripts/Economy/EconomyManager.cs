@@ -5,7 +5,7 @@ namespace Game.Gameplay
 {
     public class EconomyManager : MonoBehaviour
     {
-        [SerializeField] int coinsPerStar = 10;
+        [SerializeField] int coinsPerStar = 100;
 
         void Awake()
         {

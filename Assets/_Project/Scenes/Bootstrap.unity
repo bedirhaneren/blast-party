@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1359129c14506fc4b896640dd3e40b1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.EconomyManager
-  coinsPerStar: 10
+  coinsPerStar: 100
 --- !u!114 &1142680875
 MonoBehaviour:
   m_ObjectHideFlags: 0

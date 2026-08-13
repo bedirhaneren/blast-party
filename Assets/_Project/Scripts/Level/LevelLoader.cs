@@ -121,6 +121,15 @@ namespace Game.Gameplay
                     Destroy(obj);
             }
             spawnedObjects.Clear();
+
+            // Projectiles are spawned outside levelRoot and can otherwise survive into the next
+            // layout for several seconds. Remove both ordinary balls and active missiles while
+            // the loading screen covers the cleanup frame.
+            foreach (var projectile in FindObjectsByType<Projectile>(FindObjectsSortMode.None))
+                if (projectile != null) Destroy(projectile.gameObject);
+
+            foreach (var missile in FindObjectsByType<MissileProjectile>(FindObjectsSortMode.None))
+                if (missile != null) Destroy(missile.gameObject);
         }
     }
 }

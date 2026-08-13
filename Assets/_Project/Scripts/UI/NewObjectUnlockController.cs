@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using Game.Gameplay;
 
@@ -21,6 +22,8 @@ namespace Game.UI
         [SerializeField] LevelLoader levelLoader;
         [SerializeField] NewObjectUnlockedPopup popup;
         [SerializeField] ObjectUnlockDefinition[] unlocks;
+
+        Coroutine pendingPopupRoutine;
 
         void OnEnable()
         {
@@ -52,13 +55,23 @@ namespace Game.UI
                         : definition.unlockLevelId > level.levelId))
                     continue;
 
-                if (definition.showEveryTime)
-                    popup.ShowUnlockedObjectEveryTime(definition.sprite, definition.objectName, definition.description);
-                else
-                    popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId, definition.description);
+                if (pendingPopupRoutine != null) StopCoroutine(pendingPopupRoutine);
+                pendingPopupRoutine = StartCoroutine(ShowAfterLoading(definition));
 
                 break;
             }
+        }
+
+        IEnumerator ShowAfterLoading(ObjectUnlockDefinition definition)
+        {
+            while (LevelLoadingScreenUI.IsVisible)
+                yield return null;
+
+            pendingPopupRoutine = null;
+            if (definition.showEveryTime)
+                popup.ShowUnlockedObjectEveryTime(definition.sprite, definition.objectName, definition.description);
+            else
+                popup.ShowUnlockedObject(definition.sprite, definition.objectName, definition.objectId, definition.description);
         }
 
         public bool ShowUnlockedObject(Sprite objectSprite, string objectName)

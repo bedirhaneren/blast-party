@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using UnityEngine;
 using Game.Core;
@@ -17,6 +18,10 @@ namespace Game.UI
         [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] NextFeatureCatalog nextFeatures;
         [SerializeField] LevelDataSO[] allLevels;
+        [SerializeField] LevelLoadingScreenUI loadingScreen;
+        [SerializeField, Min(0f)] float minimumLoadingDuration = 1.25f;
+
+        Coroutine levelTransitionRoutine;
 
         void OnEnable()
         {
@@ -97,23 +102,55 @@ namespace Game.UI
             var next = Array.Find(allLevels, l => l != null && l.levelId == current.levelId + 1);
             if (next == null) return;
 
-            resultPopup.Hide();
-            if (winScreen != null) winScreen.Hide();
-            if (loseScreen != null) loseScreen.Hide();
-            levelManager.ResetForNewLevel();
-            if (powerUpManager != null) powerUpManager.ResetForNewLevel();
-            levelLoader.LoadLevel(next);
+            BeginLevelTransition(next);
         }
 
         public void RetryLevel()
         {
             var current = levelLoader.CurrentLevel;
-            resultPopup.Hide();
+            BeginLevelTransition(current);
+        }
+
+        void BeginLevelTransition(LevelDataSO level)
+        {
+            if (level == null || levelTransitionRoutine != null) return;
+            levelTransitionRoutine = StartCoroutine(LevelTransitionRoutine(level));
+        }
+
+        IEnumerator LevelTransitionRoutine(LevelDataSO level)
+        {
+            float shownAt = Time.unscaledTime;
+            loadingScreen?.ShowImmediate();
+
+            if (resultPopup != null) resultPopup.Hide();
             if (winScreen != null) winScreen.Hide();
             if (loseScreen != null) loseScreen.Hide();
+
+            // Give the loading art one rendered frame before cleanup starts.
+            yield return null;
+
+            levelLoader.ClearLevel();
+
+            // Destroy is deferred until the frame boundary. Waiting here guarantees the previous
+            // level cannot coexist visually or physically with the next one.
+            yield return null;
+            Physics.SyncTransforms();
+
             levelManager.ResetForNewLevel();
             if (powerUpManager != null) powerUpManager.ResetForNewLevel();
-            levelLoader.LoadLevel(current);
+            levelLoader.LoadLevel(level);
+
+            // Let layout, physics and level-specific UI settle behind the loading image.
+            yield return null;
+            Physics.SyncTransforms();
+
+            // Keep the transition readable even when cleanup and spawning finish almost instantly.
+            float remainingDisplayTime = minimumLoadingDuration - (Time.unscaledTime - shownAt);
+            if (remainingDisplayTime > 0f)
+                yield return new WaitForSecondsRealtime(remainingDisplayTime);
+
+            loadingScreen?.HideAnimated();
+            levelTransitionRoutine = null;
         }
 
         public void BackToLevelSelect()
