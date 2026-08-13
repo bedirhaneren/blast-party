@@ -89,7 +89,7 @@ namespace Game.UI
             if (displayedValue != shownCharges)
             {
                 shownCharges = displayedValue;
-                countText.text = displayedValue.ToString();
+                countText.text = displayedValue > 0 ? displayedValue.ToString() : "+";
             }
 
             bool showActiveTimer = state == SlotState.Active &&
@@ -182,7 +182,7 @@ namespace Game.UI
                 case SlotState.Spent:
                     icon.color = spentTint;
                     countBadge.SetActive(true);
-                    button.interactable = false;
+                    button.interactable = true;
                     SetGlow(false);
                     stateScale = 1f;
                     break;
@@ -198,6 +198,12 @@ namespace Game.UI
 
         void OnClick()
         {
+            if (powerUpManager.GetRemainingCharges(powerUp) <= 0)
+            {
+                PowerUpPurchasePopup.ShowFor(GetComponentInParent<Canvas>(), powerUpManager, powerUp, icon.sprite);
+                return;
+            }
+
             powerUpManager.SelectPowerUp(powerUp);
 
             if (pressRoutine != null) StopCoroutine(pressRoutine);

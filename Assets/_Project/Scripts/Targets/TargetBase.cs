@@ -88,7 +88,9 @@ namespace Game.Gameplay
 
         protected virtual void OnDestroy()
         {
-            TargetRegistry.Instance?.Unregister(this);
+            // Scene unloads and level resets also destroy every target. Those are cleanup, not
+            // successful hits, and must never turn an abandoned level into a win.
+            TargetRegistry.Instance?.Unregister(this, IsCleared);
         }
 
         protected void MarkCleared()

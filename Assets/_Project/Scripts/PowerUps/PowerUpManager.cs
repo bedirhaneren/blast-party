@@ -32,7 +32,6 @@ namespace Game.Gameplay
             ? 0f
             : Mathf.Max(0f, activeUntil - Time.unscaledTime);
 
-        readonly Dictionary<string, int> remainingCharges = new Dictionary<string, int>();
         Coroutine timedEffectRoutine;
         float activeUntil;
 
@@ -65,7 +64,9 @@ namespace Game.Gameplay
 
         public int GetRemainingCharges(PowerUpDefinitionSO powerUp)
         {
-            return remainingCharges.TryGetValue(powerUp.powerUpId, out int charges) ? charges : 0;
+            GrantUnlockGiftIfNeeded(powerUp);
+            var entry = GetInventory(powerUp, false);
+            return entry != null ? Mathf.Max(0, entry.charges) : 0;
         }
 
         public void ResetForNewLevel()
@@ -77,11 +78,10 @@ namespace Game.Gameplay
             ActiveTimedPowerUp = null;
             activeUntil = 0f;
             SelectedPowerUp = null;
-            remainingCharges.Clear();
             if (allPowerUps == null) return;
 
             foreach (var p in allPowerUps)
-                remainingCharges[p.powerUpId] = p.chargesPerLevel;
+                GrantUnlockGiftIfNeeded(p);
         }
 
         public void SelectPowerUp(PowerUpDefinitionSO powerUp)
@@ -134,8 +134,7 @@ namespace Game.Gameplay
         {
             if (powerUp == null || powerUp.effectType != PowerUpEffectType.TargetedStrike) return;
 
-            if (remainingCharges.ContainsKey(powerUp.powerUpId))
-                remainingCharges[powerUp.powerUpId] = Mathf.Max(0, remainingCharges[powerUp.powerUpId] - 1);
+            SpendCharge(powerUp);
 
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
                 audio.PlayPowerUpUse();
@@ -161,8 +160,7 @@ namespace Game.Gameplay
             }
 
             var prefab = SelectedPowerUp.projectilePrefabOverride;
-            if (remainingCharges.ContainsKey(SelectedPowerUp.powerUpId))
-                remainingCharges[SelectedPowerUp.powerUpId] = Mathf.Max(0, remainingCharges[SelectedPowerUp.powerUpId] - 1);
+            SpendCharge(SelectedPowerUp);
 
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
                 audio.PlayPowerUpUse();
@@ -181,7 +179,7 @@ namespace Game.Gameplay
             if (ActiveTimedPowerUp != null) return;
 
             SelectedPowerUp = null;
-            remainingCharges[powerUp.powerUpId] = Mathf.Max(0, GetRemainingCharges(powerUp) - 1);
+            SpendCharge(powerUp);
             ActiveTimedPowerUp = powerUp;
             activeUntil = Time.unscaledTime + Mathf.Max(0.1f, powerUp.duration);
 
@@ -189,6 +187,61 @@ namespace Game.Gameplay
                 audio.PlayPowerUpUse();
 
             timedEffectRoutine = StartCoroutine(TimedEffectRoutine());
+        }
+
+        public bool TryPurchaseCharge(PowerUpDefinitionSO powerUp, int price)
+        {
+            if (powerUp == null || !IsUnlocked(powerUp)) return false;
+            if (!ServiceLocator.TryGet<EconomyManager>(out var economy) || !economy.TrySpend(price))
+                return false;
+
+            var entry = GetInventory(powerUp, true);
+            entry.charges++;
+            ServiceLocator.Get<ProgressionManager>().Save();
+            return true;
+        }
+
+        void SpendCharge(PowerUpDefinitionSO powerUp)
+        {
+            var entry = GetInventory(powerUp, false);
+            if (entry == null || entry.charges <= 0) return;
+            entry.charges--;
+            ServiceLocator.Get<ProgressionManager>().Save();
+        }
+
+        void GrantUnlockGiftIfNeeded(PowerUpDefinitionSO powerUp)
+        {
+            if (powerUp == null || !IsUnlockedByProgress(powerUp)) return;
+            var entry = GetInventory(powerUp, true);
+            if (entry.unlockGiftClaimed) return;
+
+            entry.unlockGiftClaimed = true;
+            entry.charges += 2;
+            ServiceLocator.Get<ProgressionManager>().Save();
+        }
+
+        bool IsUnlockedByProgress(PowerUpDefinitionSO powerUp)
+        {
+            if (powerUp.unlockLevelId <= 0) return true;
+            if (!ServiceLocator.TryGet<ProgressionManager>(out var progression)) return false;
+            return progression.IsUnlocked(powerUp.unlockLevelId);
+        }
+
+        PowerUpInventoryEntry GetInventory(PowerUpDefinitionSO powerUp, bool create)
+        {
+            if (powerUp == null || !ServiceLocator.TryGet<ProgressionManager>(out var progression))
+                return null;
+
+            if (progression.Data.powerUps == null)
+                progression.Data.powerUps = new List<PowerUpInventoryEntry>();
+
+            var entry = progression.Data.powerUps.FirstOrDefault(x => x.powerUpId == powerUp.powerUpId);
+            if (entry == null && create)
+            {
+                entry = new PowerUpInventoryEntry { powerUpId = powerUp.powerUpId };
+                progression.Data.powerUps.Add(entry);
+            }
+            return entry;
         }
 
         IEnumerator TimedEffectRoutine()

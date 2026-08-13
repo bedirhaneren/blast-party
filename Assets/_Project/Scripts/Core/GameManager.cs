@@ -32,7 +32,19 @@ namespace Game.Core
 
         void Start()
         {
-            GoToMainMenu();
+            // A scene opened directly in the editor can create the manager and immediately choose
+            // a destination before Start runs. Do not overwrite that explicit navigation.
+            if (CurrentState == GameState.Boot)
+                GoToMainMenu();
+        }
+
+        public static GameManager EnsureExists()
+        {
+            if (Instance != null) return Instance;
+
+            var existing = FindFirstObjectByType<GameManager>(FindObjectsInactive.Include);
+            if (existing != null) return existing;
+            return new GameObject("GameManager").AddComponent<GameManager>();
         }
 
         public void GoToMainMenu()

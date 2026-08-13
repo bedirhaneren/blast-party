@@ -457,6 +457,17 @@ namespace Game.Gameplay
             }
         }
 
+        /// <summary>
+        /// Transfers the aim lock applied by the unlock tutorial to this sequence. The cannon
+        /// stays locked during targeting and flight, but Cleanup restores normal aiming instead
+        /// of restoring the tutorial's stale lock.
+        /// </summary>
+        public void AdoptTutorialCannonLock()
+        {
+            if (state == State.SelectingTarget)
+                aimWasSuspended = false;
+        }
+
         void OnDrawGizmosSelected()
         {
             var centre = Application.isPlaying ? impactPoint : transform.position;

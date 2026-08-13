@@ -30,6 +30,9 @@ namespace Game.Tutorials
         [SerializeField] PowerUpDefinitionSO megaBall;
         [Tooltip("Enable for timed power-ups that activate immediately when their slot is tapped.")]
         [SerializeField] bool activatesImmediately;
+        [Tooltip("Enable for Missile Mayhem: after arming, the player taps one target instead of firing the cannon.")]
+        [SerializeField] bool selectsSingleTarget;
+        [SerializeField] MissileMayhemController missileMayhemController;
         [SerializeField] AimInputController aimInputController;
         [SerializeField] LaunchController launchController;
         [SerializeField] Camera gameplayCamera;
@@ -43,6 +46,8 @@ namespace Game.Tutorials
         [SerializeField] Image darkOverlay;
         [Tooltip("Glow plus a copy of the slot art, drawn over the dimming so the slot reads as lit.")]
         [SerializeField] RectTransform spotlight;
+        [Tooltip("Optional icon shown inside the shared tutorial spotlight for this power-up.")]
+        [SerializeField] Sprite spotlightSprite;
         [SerializeField] RectTransform hand;
         [SerializeField] RectTransform bubble;
         [SerializeField] TMP_Text caption;
@@ -224,10 +229,21 @@ namespace Game.Tutorials
             bool armed = activatesImmediately
                 ? powerUpManager.SelectedPowerUp == megaBall || powerUpManager.IsActive(megaBall)
                 : powerUpManager.SelectedPowerUp == megaBall;
+            if (selectsSingleTarget && missileMayhemController != null)
+                armed = powerUpManager.SelectedPowerUp == megaBall || missileMayhemController.IsRunning;
+
             if (CurrentStep == Step.TapPowerUp && armed)
                 EnterStep(Step.Aim);
             else if (CurrentStep != Step.TapPowerUp && !armed)
                 EnterStep(Step.TapPowerUp);
+
+            if (selectsSingleTarget && CurrentStep == Step.Aim &&
+                missileMayhemController != null &&
+                missileMayhemController.CurrentState != MissileMayhemController.State.SelectingTarget)
+            {
+                CompleteTutorial(false);
+                return;
+            }
 
             RefreshTrackedPositions();
             animationClock += Time.unscaledDeltaTime;
@@ -249,6 +265,14 @@ namespace Game.Tutorials
             {
                 case Step.TapPowerUp:
                     caption.text = tapMessage;
+                    if (spotlightSprite != null)
+                    {
+                        var iconTransform = spotlight.Find("SlotIcon");
+                        var spotlightImage = iconTransform != null
+                            ? iconTransform.GetComponent<Image>()
+                            : spotlight.GetComponentInChildren<Image>();
+                        if (spotlightImage != null) spotlightImage.sprite = spotlightSprite;
+                    }
                     spotlight.gameObject.SetActive(true);
                     hand.gameObject.SetActive(true);
                     // No ordinary shot on this level: the Mega Ball has to be armed first.
@@ -260,7 +284,12 @@ namespace Game.Tutorials
                     // The slot has done its job; from here the board itself is the subject.
                     spotlight.gameObject.SetActive(false);
                     hand.gameObject.SetActive(true);
-                    SuspendAiming(false);
+                    // Missile Mayhem owns the cannon lock while its target selector listens for
+                    // one tap. Releasing it here would also fire an ordinary cannon ball.
+                    if (selectsSingleTarget)
+                        missileMayhemController?.AdoptTutorialCannonLock();
+                    else
+                        SuspendAiming(false);
                     break;
 
                 case Step.Release:
@@ -308,6 +337,19 @@ namespace Game.Tutorials
                 return;
             }
 
+            if (selectsSingleTarget)
+            {
+                // Repeat a clear single-finger tap on the authored centre target. No swipe: this
+                // power asks for exactly one point on the stack.
+                float targetTapPhase = Mathf.Repeat(animationClock, tapPeriod) / tapPeriod;
+                float targetTapPress = targetTapPhase < 0.5f ? Smooth(targetTapPhase / 0.5f) :
+                                       1f - Smooth((targetTapPhase - 0.5f) / 0.5f);
+                hand.anchoredPosition = targetCanvasPosition +
+                                        new Vector2(tapTravel, -tapTravel) * (1f - targetTapPress);
+                bubble.anchoredPosition = BubblePosition(targetCanvasPosition, firingBubbleOffset);
+                return;
+            }
+
             float travel = Mathf.Max(0.2f, dragDuration);
             float cycle = travel + dragPause * 2f;
             float phase = animationClock % cycle;
@@ -342,10 +384,16 @@ namespace Game.Tutorials
 
         void HandleLaunched()
         {
+            if (selectsSingleTarget) return;
             if (CurrentStep != Step.Aim && CurrentStep != Step.Release) return;
 
+            CompleteTutorial(true);
+        }
+
+        void CompleteTutorial(bool releaseAiming)
+        {
             CurrentStep = Step.Completed;
-            SuspendAiming(false);
+            if (releaseAiming) SuspendAiming(false);
             root.SetActive(false);
         }
 
@@ -402,7 +450,8 @@ namespace Game.Tutorials
                          aimInputController != null && launchController != null &&
                          gameplayCamera != null && root != null && canvasRect != null &&
                          darkOverlay != null && spotlight != null && hand != null &&
-                         bubble != null && caption != null && description != null;
+                         bubble != null && caption != null && description != null &&
+                         (!selectsSingleTarget || missileMayhemController != null);
             if (!valid)
                 Debug.LogError("[MegaBallTutorial] Required reference is missing; tutorial disabled.", this);
             return valid;

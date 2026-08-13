@@ -33,10 +33,11 @@ namespace Game.Gameplay
             OnRemainingChanged?.Invoke();
         }
 
-        public void Unregister(TargetBase target)
+        public void Unregister(TargetBase target, bool notifyRemainingChanged = true)
         {
             activeTargets.Remove(target);
-            OnRemainingChanged?.Invoke();
+            if (notifyRemainingChanged)
+                OnRemainingChanged?.Invoke();
         }
     }
 }

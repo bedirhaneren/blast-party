@@ -20,7 +20,6 @@ namespace Game.Gameplay
         public string displayName;
         public int unlockLevelId;
         public GameObject projectilePrefabOverride;
-        public int chargesPerLevel = 1;
         public PowerUpEffectType effectType;
         [Min(0.1f)] public float duration = 6f;
     }

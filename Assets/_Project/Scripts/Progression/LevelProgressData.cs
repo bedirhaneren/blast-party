@@ -16,6 +16,15 @@ namespace Game.Gameplay
     public class LevelProgressData
     {
         public List<LevelProgressEntry> levels = new List<LevelProgressEntry>();
+        public List<PowerUpInventoryEntry> powerUps = new List<PowerUpInventoryEntry>();
         public int coins;
+    }
+
+    [Serializable]
+    public class PowerUpInventoryEntry
+    {
+        public string powerUpId;
+        public int charges;
+        public bool unlockGiftClaimed;
     }
 }

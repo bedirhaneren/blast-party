@@ -10,6 +10,11 @@ namespace Game.UI
         [SerializeField] RectTransform buttonContainer;
         [SerializeField] LevelButtonUI buttonPrefab;
 
+        void Awake()
+        {
+            EnsureProgressionService();
+        }
+
         void Start()
         {
             BuildButtons();
@@ -50,12 +55,23 @@ namespace Game.UI
         void SelectLevel(LevelDataSO level)
         {
             LevelSelection.PendingLevel = level;
-            GameManager.Instance.GoToGameplay();
+            GameManager.EnsureExists().GoToGameplay();
         }
 
         public void OnHomePressed()
         {
-            GameManager.Instance.GoToMainMenu();
+            GameManager.EnsureExists().GoToMainMenu();
+        }
+
+        static void EnsureProgressionService()
+        {
+            // Bootstrap owns these in the normal flow. This keeps LevelSelect usable when the
+            // scene is opened directly in the editor or as an isolated Web build test.
+            if (!ServiceLocator.TryGet<SaveSystem>(out _))
+                ServiceLocator.Register(new SaveSystem());
+
+            if (!ServiceLocator.TryGet<ProgressionManager>(out _))
+                new GameObject("ProgressionManager (LevelSelect)").AddComponent<ProgressionManager>();
         }
     }
 }

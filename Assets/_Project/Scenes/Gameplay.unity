@@ -10827,6 +10827,7 @@ GameObject:
   - component: {fileID: 1360610984}
   - component: {fileID: 1360610986}
   - component: {fileID: 1360610987}
+  - component: {fileID: 1360610988}
   m_Layer: 0
   m_Name: TutorialSystem
   m_TagString: Untagged
@@ -10841,7 +10842,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360610983}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e01d64ddff52484fa1a8f6c711bd1e8, type: 3}
   m_Name: 
@@ -10897,6 +10898,8 @@ MonoBehaviour:
   powerUpManager: {fileID: 1848317236}
   megaBall: {fileID: 11400000, guid: 5963c9df1b3c3784395f5e5b470d47b3, type: 2}
   activatesImmediately: 0
+  selectsSingleTarget: 0
+  missileMayhemController: {fileID: 0}
   aimInputController: {fileID: 1968048340}
   launchController: {fileID: 1968048341}
   gameplayCamera: {fileID: 1451781059}
@@ -10905,6 +10908,7 @@ MonoBehaviour:
   canvasRect: {fileID: 1656556432}
   darkOverlay: {fileID: 2015390994}
   spotlight: {fileID: 1741137164}
+  spotlightSprite: {fileID: 0}
   hand: {fileID: 1239077968}
   bubble: {fileID: 1135691487}
   caption: {fileID: 612902543}
@@ -10941,6 +10945,8 @@ MonoBehaviour:
   powerUpManager: {fileID: 1848317236}
   megaBall: {fileID: 11400000, guid: aa71070508f9fed44bd5c6cd93be8740, type: 2}
   activatesImmediately: 1
+  selectsSingleTarget: 0
+  missileMayhemController: {fileID: 0}
   aimInputController: {fileID: 1968048340}
   launchController: {fileID: 1968048341}
   gameplayCamera: {fileID: 1451781059}
@@ -10949,6 +10955,7 @@ MonoBehaviour:
   canvasRect: {fileID: 1656556432}
   darkOverlay: {fileID: 2015390994}
   spotlight: {fileID: 1741137164}
+  spotlightSprite: {fileID: 0}
   hand: {fileID: 1239077968}
   bubble: {fileID: 1135691487}
   caption: {fileID: 612902543}
@@ -10958,6 +10965,53 @@ MonoBehaviour:
   releaseMessage: Release to fire!
   megaBallDescription: Unlimited Shots lets you fire without consuming ammo for a
     limited time.
+  overlayOpacity: 0.72
+  bubbleOffset: {x: 0, y: 210}
+  firingBubbleOffset: {x: 0, y: 430}
+  bubbleEdgeMargin: 28
+  tapPeriod: 1.1
+  tapTravel: 26
+  dragDuration: 1.25
+  dragPause: 0.3
+  handStartOffset: 42
+  glowPulseSpeed: 2.4
+  glowScaleRange: {x: 0.9, y: 1.1}
+--- !u!114 &1360610988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360610983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a520e2c554fc974faec4affe8c227aa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Game.Gameplay::Game.Tutorials.MegaBallTutorial
+  levelLoader: {fileID: 1848317234}
+  powerUpManager: {fileID: 1848317236}
+  megaBall: {fileID: 11400000, guid: de22176768454934199073ed9d508533, type: 2}
+  activatesImmediately: 0
+  selectsSingleTarget: 1
+  missileMayhemController: {fileID: 1318765170}
+  aimInputController: {fileID: 1968048340}
+  launchController: {fileID: 1968048341}
+  gameplayCamera: {fileID: 1451781059}
+  powerUpSlot: {fileID: 874592292}
+  root: {fileID: 1619207987}
+  canvasRect: {fileID: 1656556432}
+  darkOverlay: {fileID: 2015390994}
+  spotlight: {fileID: 1741137164}
+  spotlightSprite: {fileID: 21300000, guid: 2aa56dd6ecab59b40bdcc3126836ae86, type: 3}
+  hand: {fileID: 1239077968}
+  bubble: {fileID: 1135691487}
+  caption: {fileID: 612902543}
+  description: {fileID: 915746747}
+  tapMessage: Tap Missile Mayhem!
+  aimMessage: Tap one target to lock on!
+  releaseMessage: Target locked!
+  megaBallDescription: Missile Mayhem launches three missiles at one chosen point
+    and blasts nearby targets.
   overlayOpacity: 0.72
   bubbleOffset: {x: 0, y: 210}
   firingBubbleOffset: {x: 0, y: 430}
@@ -15068,7 +15122,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MAIN MENU
+  m_text: LEVELS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
   m_sharedMaterial: {fileID: -4904801186025982239, guid: a230546445d2d5242887cb7fa17cab22, type: 2}
@@ -15095,12 +15149,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42
-  m_fontSizeBase: 42
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 20
+  m_fontSizeMax: 30
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
