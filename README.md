@@ -7,8 +7,9 @@ Built with Unity 6 and URP, shipped to the browser via WebGL.
 
 **▶️ Play it: [blastparty.pages.dev](https://blastparty.pages.dev)**
 
-<!-- SCREENSHOT: hero shot — gameplay mid-level, cannon aimed, trajectory line visible, objects stacked on the table -->
-![Blast Party gameplay](docs/screenshots/hero.png)
+<p align="center">
+  <img src="docs/screenshots/power-up-bar.png" width="320" alt="Blast Party gameplay">
+</p>
 
 ---
 
@@ -16,11 +17,11 @@ Built with Unity 6 and URP, shipped to the browser via WebGL.
 
 - [What the game is](#what-the-game-is)
 - [How to play](#how-to-play)
-- [Screenshots](#screenshots)
+- [The screens](#the-screens)
 - [Progression](#progression)
 - [Objects on the table](#objects-on-the-table)
 - [Power-ups](#power-ups)
-- [Teaching the player](#teaching-the-player)
+- [How new things are introduced](#how-new-things-are-introduced)
 - [Tech overview](#tech-overview)
 - [Project layout](#project-layout)
 - [Getting started](#getting-started)
@@ -64,45 +65,26 @@ drag, no power meter, no charge-up. One tap, one shot.
 
 A dotted trajectory line previews the arc before you commit.
 
-<!-- SCREENSHOT: close-up of the cannon with the trajectory line drawn toward a stack -->
-![Aiming and the trajectory preview](docs/screenshots/aiming.png)
+**Reading the HUD** — the counter at the top is the shots you have left. Power-ups sit down the left
+edge with their remaining charges; ones you have not earned yet are greyed out and show the level
+that unlocks them.
 
 ---
 
-## Screenshots
+## The screens
 
-> **Note for whoever adds these:** drop the image files into `docs/screenshots/` using exactly the
-> filenames below and they will appear here automatically. Portrait shots look best at around
-> 720×1560; the table is framed for a phone screen. PNG or JPG both work.
-
-| File | What it should show |
-| --- | --- |
-| `hero.png` | The money shot. Mid-level gameplay, cannon aimed, trajectory line visible, a good stack on the table. Used at the top of this README. |
-| `aiming.png` | Close-up of the cannon and the dotted trajectory arc pointing at a stack. |
-| `main-menu.png` | The main menu with the logo and play button. |
-| `level-select.png` | The level select grid, showing a mix of locked, unlocked and completed levels with their stars. |
-| `win-screen.png` | The win screen with stars awarded, coins earned, and the next-feature progress bar. |
-| `power-up-bar.png` | The gameplay HUD with the power-up slots, ideally with at least one unlocked and one still locked. |
-| `missile-mayhem.png` | Missile Mayhem mid-sequence — crosshair on a target, or the three rockets in flight. |
-| `bomb-crate.png` | A bomb crate buried in a stack, fuse number visible. |
-| `new-object-popup.png` | The "new object unlocked" popup that introduces a new object type. |
-
-<!-- SCREENSHOT: main menu -->
 | Main menu | Level select |
-| --- | --- |
-| ![Main menu](docs/screenshots/main-menu.png) | ![Level select](docs/screenshots/level-select.png) |
-
-| Win screen | Power-up bar |
-| --- | --- |
-| ![Win screen](docs/screenshots/win-screen.png) | ![Power-up bar](docs/screenshots/power-up-bar.png) |
+| :---: | :---: |
+| <img src="docs/screenshots/main_menu.png" width="300" alt="Main menu"> | <img src="docs/screenshots/levels.png" width="300" alt="Level select"> |
+| Coin balance, settings, and a Shop / Home / Soon navbar. | 25 levels with the stars earned on each. Locked levels stay greyed until the one before is cleared. |
 
 ---
 
 ## Progression
 
-**25 hand-authored levels.** Each level is a ScriptableObject (`Assets/_Project/ScriptableObjects/Levels/`)
-holding a shot limit, three star thresholds, and the exact position and rotation of every object on
-the table.
+**25 hand-authored levels.** Each level is a ScriptableObject
+(`Assets/_Project/ScriptableObjects/Levels/`) holding a shot limit, three star thresholds, and the
+exact position and rotation of every object on the table.
 
 **Stars are paid for with restraint.** Stars are awarded on *shots left over*, compared against the
 level's three thresholds. Clearing the table is the requirement; clearing it efficiently is the
@@ -111,10 +93,16 @@ score.
 **Coins follow stars** — 100 coins per star, awarded once. Replaying a level you have already beaten
 pays nothing, so the first level cannot be farmed for an endless balance.
 
-Levels unlock in order: finish one, the next opens.
+**The table changes as you go.** The background theme swaps every 10 levels — a volcano island, then
+snowy mountains — and from level 11 the table itself shifts back to make room for a taller camera
+framing.
 
-**The table changes as you go.** The background theme swaps every 10 levels, and from level 11 the
-table itself shifts back to make room for a taller camera framing.
+<p align="center">
+  <img src="docs/screenshots/win_screen.png" width="300" alt="Win screen">
+</p>
+
+The win screen pays out the level's coins and shows a progress bar toward the next thing you will
+unlock, so there is always a visible reason to play one more level.
 
 ---
 
@@ -124,20 +112,17 @@ table itself shifts back to make room for a taller camera framing.
 | --- | --- |
 | **Breakable** | Shatters on a direct hit. Crates, jars, ice. |
 | **Fall-off** | Does not break — has to physically leave the table. Nudging it off the edge counts. |
-| **Bomb crate** | A crate with a printed fuse. **Every shot you fire burns one off, whether or not you hit it** — at zero it detonates and throws everything stacked around it. Buried in a pile it is worth far more than a direct hit, which is the whole point of it. |
+| **Bomb crate** | A crate with a printed fuse number. **Every shot you fire burns one off, whether or not you hit it** — at zero the crate detonates and throws everything stacked around it. Buried in a pile it is worth far more than a direct hit, which is the whole point of it. |
 
 Anything that ends up on the floor clears itself, whether you meant it or not — a jar knocked off the
 side would otherwise sit there and keep the level open forever.
-
-<!-- SCREENSHOT: bomb crate in a stack -->
-![Bomb crate](docs/screenshots/bomb-crate.png)
 
 ---
 
 ## Power-ups
 
 Three power-ups unlock as you progress. Each is a ScriptableObject in
-`Assets/_Project/ScriptableObjects/PowerUps/`.
+`Assets/_Project/ScriptableObjects/PowerUps/`, and each is consumable — you spend a charge to use it.
 
 | Power-up | Unlocks after | What it does |
 | --- | --- | --- |
@@ -145,26 +130,22 @@ Three power-ups unlock as you progress. Each is a ScriptableObject in
 | **Unlimited Shots** | Level 16 | Fire freely for a limited window — the shot counter stops mattering while it is active. |
 | **Missile Mayhem** | Level 22 | Instead of firing the cannon, you tap a target. Three rockets fan out from the cannon and converge on it, and the blast damages everything nearby. |
 
-<!-- SCREENSHOT: missile mayhem -->
-![Missile Mayhem](docs/screenshots/missile-mayhem.png)
-
 ---
 
-## Teaching the player
+## How new things are introduced
 
-Rather than a wall of tutorial text up front, the game introduces things when they first matter:
+Rather than a wall of text up front, the game introduces things when they first matter:
 
-- **Mega Ball gets a full interactive tutorial at level 8.** Shooting is locked until the player has
-  actually armed the power-up, because arming it is the thing being taught.
-- **Missile Mayhem** reuses the same tutorial system with a different final step: you tap a target
-  rather than firing the cannon.
-- **New object types get a popup the first time they appear** — icon, name, and a one-line
-  description of what the thing does. Shown once per object, then never again.
-- **The win screen teases what is coming next**, with a progress bar toward the next unlock, so there
-  is always a visible reason to play one more level.
+- **New object types get a popup the first time they appear** — the object, its name, and a line on
+  what it does. Shown once, then never again.
+- **Mega Ball gets a full interactive walkthrough at level 8.** Shooting is locked until the player
+  has actually armed the power-up, because arming it is the thing being taught.
+- **Missile Mayhem** reuses that same system with a different final step: you tap a target rather
+  than firing the cannon.
 
-<!-- SCREENSHOT: new object unlocked popup -->
-![New object unlocked](docs/screenshots/new-object-popup.png)
+<p align="center">
+  <img src="docs/screenshots/new-object.png" width="300" alt="New object unlocked">
+</p>
 
 ---
 
@@ -178,7 +159,7 @@ Rather than a wall of tutorial text up front, the game introduces things when th
 | **3D assets** | glTF (`.glb`) imported through `com.unity.cloud.gltfast` |
 | **Target platforms** | WebGL (shipping), Android and iOS modules installed |
 | **Orientation** | Portrait |
-| **Scripts** | 65 C# files across 17 assemblies/folders |
+| **Scripts** | 65 C# files across four assemblies |
 
 **Architecture notes**
 
@@ -215,6 +196,7 @@ Assets/_Project/
 │   ├── Audio/
 │   ├── Core/            ServiceLocator, EventBus, SceneLoader, SaveSystem
 │   ├── Economy/         Coins
+│   ├── Editor/          Level editor window, testing shortcuts
 │   ├── Level/           LevelLoader, LevelManager, ShotCounter, star scoring
 │   ├── Physics/         Projectile, level-wide physics watchdog
 │   ├── PowerUps/        Power-up manager + Missile Mayhem sequence
@@ -259,6 +241,10 @@ The build scene order matters and is already set:
 2  LevelSelect
 3  Gameplay
 ```
+
+**Jumping to a later level.** `BlastParty → Testing` in the Unity menu bar unlocks every level, tops
+up coins and power-up charges, and can restore or reset the save. It writes the same save file the
+game does and is editor-only, so it never reaches a player build.
 
 ---
 
@@ -334,7 +320,7 @@ If the build starts creeping toward the limit, the next lever is KTX2/BasisU via
 ## Save data
 
 Progress is written as JSON through `Game.Core.SaveSystem` into `Application.persistentDataPath` —
-levels unlocked, levels completed, best stars per level, and the coin balance.
+levels unlocked, levels completed, best stars per level, power-up charges, and the coin balance.
 
 On WebGL that path maps to browser **IndexedDB**, which means:
 
@@ -350,7 +336,7 @@ On WebGL that path maps to browser **IndexedDB**, which means:
   investigation — not yet reproduced in the editor, and no recursion has been found in the level-load
   path. Building with `Exception support: Full With Stacktrace` turns the anonymous
   `wasm-function[…]` frames into real C# names and is the fastest way in.
-- `Ads/` and `Pooling/` are empty placeholder folders. The win screen has art for a rewarded-ad
-  "double your coins" button, but no ad network is wired up.
+- The win screen has a **Claim x2** rewarded-ad button and the menu has a **Shop** tab, but no ad
+  network or store is wired up behind either. `Ads/` and `Pooling/` are empty placeholder folders.
 - `PowerUpUnlockPopup` and the `Canvas/PowerUpUnlockPanel` object are unreferenced leftovers after
   the unlock banner was removed, and can be deleted.
