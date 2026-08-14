@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Linq;
 using UnityEngine;
 using Game.Core;
 using Game.Gameplay;
@@ -14,7 +13,6 @@ namespace Game.UI
         [SerializeField] LevelResultPopup resultPopup;
         [SerializeField] WinScreenUI winScreen;
         [SerializeField] LoseScreenUI loseScreen;
-        [SerializeField] PowerUpUnlockPopup powerUpUnlockPopup;
         [SerializeField] PowerUpManager powerUpManager;
         [SerializeField] NextFeatureCatalog nextFeatures;
         [SerializeField] LevelDataSO[] allLevels;
@@ -64,14 +62,6 @@ namespace Game.UI
                 resultPopup.ShowWon(stars, coinsEarned, hasNext);
             }
 
-            if (!wasAlreadyCompleted && powerUpManager != null && powerUpUnlockPopup != null)
-            {
-                var newlyUnlocked = powerUpManager.AllPowerUps.FirstOrDefault(p => p.unlockLevelId == currentLevel.levelId);
-                // Mega Ball already introduces itself with the full Level 8 interactive tutorial;
-                // the old green generic unlock panel is redundant and visually out of place.
-                if (newlyUnlocked != null && newlyUnlocked.powerUpId != "mega_top")
-                    powerUpUnlockPopup.Show(newlyUnlocked.displayName);
-            }
         }
 
         void HandleLost()
