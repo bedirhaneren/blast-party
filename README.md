@@ -3,7 +3,7 @@
 A physics puzzle game about knocking things off a table with a toy cannon. Aim, fire, and clear
 every object in as few shots as you can — the fewer you spend, the more stars you keep.
 
-This game was developed during my internship at **MegaFortuna**.
+
 
 Built with Unity 6 and URP, shipped to the browser via WebGL.
 
