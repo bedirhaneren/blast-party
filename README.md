@@ -91,8 +91,9 @@ exact position and rotation of every object on the table.
 level's three thresholds. Clearing the table is the requirement; clearing it efficiently is the
 score.
 
-**Coins follow stars** — 100 coins per star, awarded once. Replaying a level you have already beaten
-pays nothing, so the first level cannot be farmed for an endless balance.
+**Coins follow stars** — 100 coins per star, each star paid once. Replaying a level pays only for the
+stars you add to your best, so going from one star to three earns 200 coins, but the first level cannot
+be farmed for an endless balance.
 
 **The table changes as you go.** The background theme swaps every 10 levels — a volcano island, then
 snowy mountains — and from level 11 the table itself shifts back to make room for a taller camera

@@ -39,13 +39,15 @@ namespace Game.UI
             var currentLevel = levelLoader.CurrentLevel;
             var progression = ServiceLocator.Get<ProgressionManager>();
 
-            bool wasAlreadyCompleted = progression.IsCompleted(currentLevel.levelId);
+            // Read before reporting the result, which overwrites it.
+            int previousBestStars = progression.GetBestStars(currentLevel.levelId);
             progression.ReportLevelComplete(currentLevel.levelId, stars);
 
-            // Coins are the reward for clearing a level, not for repeating one - otherwise the
-            // first level can be farmed for an unlimited balance.
+            // Each star pays once: a replay earns only the stars it adds to the previous best,
+            // otherwise the first level can be farmed for an unlimited balance.
             var economy = ServiceLocator.Get<EconomyManager>();
-            int coinsEarned = wasAlreadyCompleted ? 0 : economy.AwardForStars(stars);
+            int newStars = Mathf.Max(0, stars - previousBestStars);
+            int coinsEarned = economy.AwardForStars(newStars);
 
             // Tolerate a gap in the inspector list rather than throwing mid-win.
             bool hasNext = Array.Exists(allLevels, l => l != null && l.levelId == currentLevel.levelId + 1);
