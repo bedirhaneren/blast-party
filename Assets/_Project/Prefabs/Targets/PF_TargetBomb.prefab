@@ -289,7 +289,8 @@ MonoBehaviour:
   blastRadius: 2.2
   blastForce: 900
   blastUpwardsModifier: 0.9
-  blastEffectPrefab: {fileID: 0}
+  blastEffectPrefab: {fileID: 8804782118629893995, guid: 525feb5b1fd66d2459662ca815f02e8b, type: 3}
+  blastEffectScalePerRadius: 1.3
   shakeStrength: 0.16
   shakeDuration: 0.35
   warnAtShotsLeft: 2

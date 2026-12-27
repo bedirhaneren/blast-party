@@ -24,6 +24,8 @@ namespace Game.Gameplay
                  "flattening them into the tabletop.")]
         [SerializeField] float blastUpwardsModifier = 0.9f;
         [SerializeField] GameObject blastEffectPrefab;
+        [Tooltip("Size of the blast effect relative to the blast radius.")]
+        [SerializeField, Min(0.1f)] float blastEffectScalePerRadius = 1.3f;
         [SerializeField, Min(0f)] float shakeStrength = 0.16f;
         [SerializeField, Min(0f)] float shakeDuration = 0.35f;
 
@@ -105,8 +107,7 @@ namespace Game.Gameplay
             Vector3 centre = col != null ? col.bounds.center : transform.position;
             transform.localScale = restScale;
 
-            if (blastEffectPrefab != null)
-                Instantiate(blastEffectPrefab, centre, Quaternion.identity);
+            SpawnBlastEffect(centre);
 
             var hits = Physics.OverlapSphere(centre, blastRadius, ~0, QueryTriggerInteraction.Ignore);
             foreach (var hit in hits)
@@ -126,6 +127,15 @@ namespace Game.Gameplay
             CameraShaker.Request(shakeStrength, shakeDuration);
 
             MarkCleared();
+        }
+
+        void SpawnBlastEffect(Vector3 centre)
+        {
+            if (blastEffectPrefab == null) return;
+
+            var effect = Instantiate(blastEffectPrefab, centre, Quaternion.identity);
+            if (effect.TryGetComponent<MissileMayhemExplosion>(out var explosion))
+                explosion.SetScale(blastRadius * blastEffectScalePerRadius);
         }
 
         void RefreshLabel()
