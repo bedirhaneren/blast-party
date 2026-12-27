@@ -28,6 +28,7 @@ namespace Game.Gameplay
         public event Action OnLaunched;
 
         readonly HashSet<string> loggedLaunchErrors = new HashSet<string>();
+        readonly Vector3[] aimLine = new Vector3[2];
         bool loggedMissingShotCounter;
         Quaternion cannonRestRotation;
         Vector3 cannonRestBarrelDirection;
@@ -47,6 +48,33 @@ namespace Game.Gameplay
             cannonRestRotation = cannonVisual.rotation;
             cannonRestBarrelDirection = -cannonVisual.forward;
             hasCannonVisualReference = cannonRestBarrelDirection.sqrMagnitude > 0.000001f;
+        }
+
+        /// <summary>Turns the cannon toward targetPoint and draws the path the shot would take.</summary>
+        public void ShowAim(Vector3 targetPoint)
+        {
+            if (launchPoint == null) return;
+
+            var origin = launchPoint.position;
+            var direction = ResolveLaunchDirection(targetPoint - origin);
+            if (direction.sqrMagnitude <= 0.000001f) return;
+
+            AimCannonVisual(direction);
+
+            if (trajectoryLineRenderer == null) return;
+
+            // The ball holds a straight line until it draws level with the target point, so the
+            // preview ends there too - even when the angle limit bends the shot away from it.
+            float reach = Mathf.Max(0f, Vector3.Dot(targetPoint - origin, direction));
+            aimLine[0] = origin;
+            aimLine[1] = origin + direction * reach;
+            trajectoryLineRenderer.Show(aimLine);
+        }
+
+        public void HideAim()
+        {
+            if (trajectoryLineRenderer != null)
+                trajectoryLineRenderer.Hide();
         }
 
         /// <summary>Launches a projectile from launchPoint straight toward targetPoint.</summary>
@@ -85,9 +113,7 @@ namespace Game.Gameplay
                 return;
             }
 
-            var targetDirection = unrestrictedAim
-                ? rawDirection.normalized
-                : ClampVerticalDirection(rawDirection);
+            var targetDirection = ResolveLaunchDirection(rawDirection);
             if (targetDirection.sqrMagnitude <= 0.000001f)
             {
                 LogLaunchErrorOnce("clampedDirection", "Could not produce a valid launch direction.");
@@ -126,8 +152,7 @@ namespace Game.Gameplay
             proj.GravityScale = gravityScale;
             proj.HoldLineUntil(targetPoint, targetDirection);
 
-            if (trajectoryLineRenderer != null)
-                trajectoryLineRenderer.Hide();
+            HideAim();
 
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
                 audio.PlayLaunch();
@@ -152,6 +177,11 @@ namespace Game.Gameplay
                 targetDirection.normalized);
 
             cannonVisual.rotation = aimDelta * cannonRestRotation;
+        }
+
+        Vector3 ResolveLaunchDirection(Vector3 rawDirection)
+        {
+            return unrestrictedAim ? rawDirection.normalized : ClampVerticalDirection(rawDirection);
         }
 
         Vector3 ClampVerticalDirection(Vector3 rawDirection)
