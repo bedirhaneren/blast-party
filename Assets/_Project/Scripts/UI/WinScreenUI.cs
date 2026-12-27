@@ -12,6 +12,7 @@ namespace Game.UI
         [SerializeField] RectTransform panel;
         [Tooltip("Sits in the hexagon of the badge, which already has the word 'Level' painted on it.")]
         [SerializeField] TMP_Text levelText;
+        [SerializeField] StarRowUI starRow;
         [SerializeField] TMP_Text rewardText;
         [SerializeField] TMP_Text progressText;
 
@@ -34,7 +35,7 @@ namespace Game.UI
 
         Coroutine animationRoutine;
 
-        public void Show(int level, int reward, bool hasNextFeature, Sprite nextFeatureIcon,
+        public void Show(int level, int stars, int reward, bool hasNextFeature, Sprite nextFeatureIcon,
                          string nextFeatureName, float progress)
         {
             if (popupRoot == null) popupRoot = gameObject;
@@ -64,6 +65,8 @@ namespace Game.UI
                     if (named) featureNameText.text = nextFeatureName;
                 }
             }
+
+            if (starRow != null) starRow.Prepare(stars);
 
             popupRoot.SetActive(true);
             canvasGroup.alpha = 0f;
@@ -107,6 +110,8 @@ namespace Game.UI
             canvasGroup.alpha = 1f;
             panel.localScale = Vector3.one;
             canvasGroup.interactable = true;
+
+            if (starRow != null) yield return starRow.PlayRoutine();
             animationRoutine = null;
         }
 

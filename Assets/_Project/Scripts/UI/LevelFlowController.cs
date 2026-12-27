@@ -54,7 +54,7 @@ namespace Game.UI
                 var teaser = nextFeatures != null
                     ? nextFeatures.GetTeaser(currentLevel.levelId)
                     : default;
-                winScreen.Show(currentLevel.levelId, coinsEarned, teaser.valid, teaser.icon,
+                winScreen.Show(currentLevel.levelId, stars, coinsEarned, teaser.valid, teaser.icon,
                                teaser.displayName, teaser.progress);
             }
             else
