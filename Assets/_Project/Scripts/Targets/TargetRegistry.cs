@@ -15,6 +15,20 @@ namespace Game.Gameplay
         public int RemainingCount => activeTargets.Count;
         public bool HasTargets { get; private set; }
 
+        /// <summary>True while a target that no longer counts is still waiting to be removed.</summary>
+        public bool HasTargetsLeavingPlay
+        {
+            get
+            {
+                foreach (var target in activeTargets)
+                {
+                    if (target != null && target.IsLeavingPlay) return true;
+                }
+
+                return false;
+            }
+        }
+
         void Awake()
         {
             Instance = this;

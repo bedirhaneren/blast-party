@@ -50,6 +50,9 @@ namespace Game.Gameplay
 
         protected bool IsFalling => falling;
 
+        /// <summary>On its way out: off the table or already cleared, but not yet removed.</summary>
+        public bool IsLeavingPlay => falling || IsCleared;
+
         /// <summary>
         /// Damage from an area effect such as Missile Mayhem. Targets here have no health - a hit
         /// either clears them or it does not - so any damage above zero clears, and the amount is

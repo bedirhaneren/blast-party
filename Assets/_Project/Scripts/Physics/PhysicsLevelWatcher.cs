@@ -26,7 +26,7 @@ namespace Game.Gameplay
             wasSettled = settledNow;
         }
 
-        bool IsSceneSettled()
+        public bool IsSceneSettled()
         {
             var rigidbodies = FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
             float thresholdSqr = sleepVelocityThreshold * sleepVelocityThreshold;

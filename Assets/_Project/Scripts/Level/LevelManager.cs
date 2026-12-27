@@ -11,7 +11,12 @@ namespace Game.Gameplay
         [SerializeField] ShotCounter shotCounter;
         [SerializeField] AimInputController aimInputController;
         [SerializeField] PowerUpManager powerUpManager;
+        [SerializeField] PhysicsLevelWatcher physicsLevelWatcher;
         [SerializeField] float loseCheckDelay = 2.5f;
+        [Tooltip("How long everything has to stay still before a loss is called.")]
+        [SerializeField, Min(0f)] float settledDuration = 0.5f;
+        [Tooltip("Upper limit on waiting for the table to settle, so a wobbling piece cannot stall the result.")]
+        [SerializeField, Min(0f)] float maxSettleWait = 6f;
 
         public event Action<int> OnLevelWon;
         public event Action OnLevelLost;
@@ -82,6 +87,8 @@ namespace Game.Gameplay
                 yield return new WaitForSeconds(loseCheckDelay);
             }
 
+            yield return WaitUntilSettled();
+
             if (levelEnded) yield break;
             if (TargetRegistry.Instance == null) yield break;
             if (shotCounter != null && shotCounter.RemainingShots > 0) yield break;
@@ -94,6 +101,26 @@ namespace Game.Gameplay
                     audio.PlayLevelLost();
                 OnLevelLost?.Invoke();
             }
+        }
+
+        /// <summary>Holds the verdict while pieces are still moving - the last shot may yet clear the table.</summary>
+        IEnumerator WaitUntilSettled()
+        {
+            float waited = 0f;
+            float settledFor = 0f;
+
+            while (!levelEnded && settledFor < settledDuration && waited < maxSettleWait)
+            {
+                yield return null;
+                waited += Time.deltaTime;
+                settledFor = IsTableSettled() ? settledFor + Time.deltaTime : 0f;
+            }
+        }
+
+        bool IsTableSettled()
+        {
+            if (TargetRegistry.Instance != null && TargetRegistry.Instance.HasTargetsLeavingPlay) return false;
+            return physicsLevelWatcher == null || physicsLevelWatcher.IsSceneSettled();
         }
 
         void EndLevel()
