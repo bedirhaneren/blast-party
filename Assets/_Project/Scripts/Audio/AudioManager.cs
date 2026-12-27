@@ -9,6 +9,8 @@ namespace Game.Gameplay
         const string SaveKey = "audio_settings";
 
         [SerializeField] AudioLibrarySO library;
+        [Tooltip("Kept low so the music sits under the gameplay sounds.")]
+        [SerializeField, Range(0f, 1f)] float musicVolume = 0.35f;
 
         AudioSource musicSource;
         AudioSource sfxSource;
@@ -31,6 +33,7 @@ namespace Game.Gameplay
             musicSource = gameObject.AddComponent<AudioSource>();
             musicSource.loop = true;
             musicSource.playOnAwake = false;
+            musicSource.volume = musicVolume;
 
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.loop = false;

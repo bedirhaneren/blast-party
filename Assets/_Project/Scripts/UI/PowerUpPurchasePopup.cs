@@ -211,7 +211,9 @@ namespace Game.UI
             image.sprite = sprite;
             image.preserveAspect = true;
             Place(go.GetComponent<RectTransform>(), position, size);
-            return go.GetComponent<Button>();
+            var button = go.GetComponent<Button>();
+            UiClickSound.Attach(button);
+            return button;
         }
 
         static void Place(RectTransform rect, Vector2 position, Vector2 size)

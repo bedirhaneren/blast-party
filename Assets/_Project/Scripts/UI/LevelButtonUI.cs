@@ -41,6 +41,7 @@ namespace Game.UI
             {
                 button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() => onClick());
+                UiClickSound.Attach(button);
             }
 
             lockIcon.SetActive(!unlocked);
