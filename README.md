@@ -337,7 +337,7 @@ On WebGL that path maps to browser **IndexedDB**, which means:
   investigation — not yet reproduced in the editor, and no recursion has been found in the level-load
   path. Building with `Exception support: Full With Stacktrace` turns the anonymous
   `wasm-function[…]` frames into real C# names and is the fastest way in.
-- The win screen has a **Claim x2** rewarded-ad button and the menu has a **Shop** tab, but no ad
-  network or store is wired up behind either. `Ads/` and `Pooling/` are empty placeholder folders.
+- The win screen's **Claim x2** rewarded-ad button is hidden and the menu's **Shop** tab does nothing
+  yet: no ad network or store is wired up behind either. `Ads/` and `Pooling/` are empty placeholder folders.
 - `PowerUpUnlockPopup` and the `Canvas/PowerUpUnlockPanel` object are unreferenced leftovers after
   the unlock banner was removed, and can be deleted.
