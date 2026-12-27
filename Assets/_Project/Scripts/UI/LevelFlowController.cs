@@ -90,7 +90,12 @@ namespace Game.UI
         {
             var current = levelLoader.CurrentLevel;
             var next = Array.Find(allLevels, l => l != null && l.levelId == current.levelId + 1);
-            if (next == null) return;
+            if (next == null)
+            {
+                // Last level cleared: without this the win screen has no way out.
+                BackToLevelSelect();
+                return;
+            }
 
             BeginLevelTransition(next);
         }
