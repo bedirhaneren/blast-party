@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 
 namespace Game.Gameplay
 {
@@ -37,12 +36,6 @@ namespace Game.Gameplay
 
         Camera resolvedCamera;
 
-        bool isAiming;
-        ButtonControl aimPress;
-        Vector2 aimScreenPosition;
-        int aimPointerId;
-        bool aimIsOverUI;
-
         void Awake()
         {
             resolvedCamera = aimCamera != null ? aimCamera : Camera.main;
@@ -55,114 +48,54 @@ namespace Game.Gameplay
             }
         }
 
-        void OnDisable()
-        {
-            CancelAim();
-        }
-
         void Update()
         {
-            if (AimingSuspended)
-            {
-                CancelAim();
-                return;
-            }
+            if (resolvedCamera == null || AimingSuspended) return;
 
-            if (!isAiming && !TryBeginAim()) return;
+            if (!TryGetPrimaryPress(out var screenPos, out int pointerId)) return;
 
-            UpdateAim();
-        }
+            var eventSystem = EventSystem.current;
+            if (eventSystem != null && eventSystem.IsPointerOverGameObject(pointerId)) return;
 
-        /// <summary>Starts aiming when a press lands on the play area and there is a shot to spend.</summary>
-        bool TryBeginAim()
-        {
-            if (!TryGetPrimaryPress(out var control, out var screenPos, out int pointerId)) return false;
-            if (IsOverUI(pointerId) || !HasShotAvailable()) return false;
-
-            isAiming = true;
-            aimPress = control;
-            aimScreenPosition = screenPos;
-            aimPointerId = pointerId;
-            aimIsOverUI = false;
+            if (shotCounter.RemainingShots <= 0 && !launchController.CanLaunchWithoutShots) return;
 
             OnAimInteractionStarted?.Invoke();
-            return true;
-        }
 
-        /// <summary>Tracks the held pointer with the trajectory line and fires once it is let go.</summary>
-        void UpdateAim()
-        {
-            if (aimPress.isPressed)
-            {
-                aimScreenPosition = ReadPointerPosition();
-                aimIsOverUI = IsOverUI(aimPointerId);
-
-                if (aimIsOverUI)
-                    launchController.HideAim();
-                else
-                    launchController.ShowAim(ResolveTargetPoint(aimScreenPosition));
-
-                return;
-            }
-
-            // Letting go over a button is how the player backs out of a shot.
-            bool shouldFire = !aimIsOverUI && HasShotAvailable();
-            CancelAim();
-
-            if (shouldFire)
-                launchController.LaunchAt(ResolveTargetPoint(aimScreenPosition));
-        }
-
-        void CancelAim()
-        {
-            if (!isAiming) return;
-
-            isAiming = false;
-            aimPress = null;
-            launchController.HideAim();
-        }
-
-        bool HasShotAvailable()
-        {
-            return shotCounter.RemainingShots > 0 || launchController.CanLaunchWithoutShots;
-        }
-
-        static bool IsOverUI(int pointerId)
-        {
-            var eventSystem = EventSystem.current;
-            return eventSystem != null && eventSystem.IsPointerOverGameObject(pointerId);
-        }
-
-        Vector3 ResolveTargetPoint(Vector2 screenPos)
-        {
             var ray = resolvedCamera.ScreenPointToRay(screenPos);
+            Vector3 targetPoint;
 
             if (Physics.Raycast(ray, out var hit, maxRayDistance, tapTargetMask, QueryTriggerInteraction.Ignore))
-                return hit.point;
-
-            var targetPoint = ray.GetPoint(missTargetDistance);
-            if (allowPlaneFallback)
             {
-                var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
-                if (plane.Raycast(ray, out float enter))
-                    targetPoint = ray.GetPoint(enter);
+                targetPoint = hit.point;
+            }
+            else
+            {
+                if (allowPlaneFallback)
+                {
+                    var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
+                    targetPoint = plane.Raycast(ray, out float enter)
+                        ? ray.GetPoint(enter)
+                        : ray.GetPoint(missTargetDistance);
+                }
+                else
+                {
+                    targetPoint = ray.GetPoint(missTargetDistance);
+                }
+
+                // Only misses get pulled back - a real hit is already inside the play area.
+                if (clampMissesToPlayArea)
+                {
+                    targetPoint = new Vector3(
+                        Mathf.Clamp(targetPoint.x, playAreaMin.x, playAreaMax.x),
+                        Mathf.Clamp(targetPoint.y, playAreaMin.y, playAreaMax.y),
+                        Mathf.Clamp(targetPoint.z, playAreaMin.z, playAreaMax.z));
+                }
             }
 
-            if (!clampMissesToPlayArea) return targetPoint;
-
-            // Only misses get pulled back - a real hit is already inside the play area.
-            return new Vector3(
-                Mathf.Clamp(targetPoint.x, playAreaMin.x, playAreaMax.x),
-                Mathf.Clamp(targetPoint.y, playAreaMin.y, playAreaMax.y),
-                Mathf.Clamp(targetPoint.z, playAreaMin.z, playAreaMax.z));
+            launchController.LaunchAt(targetPoint);
         }
 
-        Vector2 ReadPointerPosition()
-        {
-            return ((Pointer)aimPress.device).position.ReadValue();
-        }
-
-        static bool TryGetPrimaryPress(out ButtonControl press, out Vector2 screenPosition, out int pointerId)
+        static bool TryGetPrimaryPress(out Vector2 screenPosition, out int pointerId)
         {
             var touchscreen = Touchscreen.current;
             if (touchscreen != null)
@@ -170,7 +103,6 @@ namespace Game.Gameplay
                 var primaryTouch = touchscreen.primaryTouch;
                 if (primaryTouch.press.wasPressedThisFrame)
                 {
-                    press = primaryTouch.press;
                     screenPosition = primaryTouch.position.ReadValue();
                     pointerId = primaryTouch.touchId.ReadValue();
                     return true;
@@ -180,13 +112,11 @@ namespace Game.Gameplay
             var mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
-                press = mouse.leftButton;
                 screenPosition = mouse.position.ReadValue();
                 pointerId = -1;
                 return true;
             }
 
-            press = null;
             screenPosition = default;
             pointerId = -1;
             return false;

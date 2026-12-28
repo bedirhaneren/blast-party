@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Gameplay
@@ -13,11 +14,11 @@ namespace Game.Gameplay
             lineRenderer.enabled = false;
         }
 
-        public void Show(Vector3[] points)
+        public void Show(List<Vector3> points)
         {
             lineRenderer.enabled = true;
-            lineRenderer.positionCount = points.Length;
-            lineRenderer.SetPositions(points);
+            lineRenderer.positionCount = points.Count;
+            lineRenderer.SetPositions(points.ToArray());
         }
 
         public void Hide()

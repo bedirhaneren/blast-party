@@ -56,15 +56,16 @@ stars and coins → next level.
 
 ## How to play
 
-**Press anywhere on the play area to aim, let go to fire.** While you hold, the cannon follows your
-finger and a line shows where the shot will go. A quick tap fires straight away — no power meter, no
-charge-up. Slide onto a button before letting go to call the shot off.
+**Tap (or click) anywhere on the play area.** The cannon turns and fires at that point — there is no
+drag, no power meter, no charge-up. One tap, one shot.
 
 - A tap that lands on an object fires straight at it.
 - A tap that hits nothing gets pulled back into the play area, so an accidental tap at the sky still
   produces a sensible shot instead of throwing the ball into the void.
 - Taps on UI are ignored, so pressing a button never costs you a shot.
 - When you are out of shots, tapping does nothing — unless a power-up says otherwise.
+
+A dotted trajectory line previews the arc before you commit.
 
 **Reading the HUD** — the counter at the top is the shots you have left. Power-ups sit down the left
 edge with their remaining charges; ones you have not earned yet are greyed out and show the level
