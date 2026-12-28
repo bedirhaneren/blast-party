@@ -13699,6 +13699,7 @@ GameObject:
   - component: {fileID: 1633738663}
   - component: {fileID: 1633738662}
   - component: {fileID: 1633738661}
+  - component: {fileID: 1900100005}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -17269,6 +17270,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: d9ca706292645a04e954f5baf3f49ce7, type: 3}
   - {fileID: 2800000, guid: 886cda9007d52444eaacf3dc74e9a510, type: 3}
   levelsPerTheme: 10
+  themeLighting: {fileID: 1900100005}
   tableRoot: {fileID: 614475546}
   tableOffsetStartLevel: 11
   background3TableOffset: {x: 0, y: -0.5, z: -3}
@@ -18739,6 +18741,31 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1900100005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633738660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e245627f87e8458d9c0695c3ed1537d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.ThemeLighting
+  presets:
+  - name: Garden
+    lightColor: {r: 1, g: 0.97, b: 0.91, a: 1}
+    lightIntensity: 1.35
+    ambientColor: {r: 0.62, g: 0.65, b: 0.7, a: 1}
+  - name: Snow
+    lightColor: {r: 0.88, g: 0.94, b: 1, a: 1}
+    lightIntensity: 1.3
+    ambientColor: {r: 0.58, g: 0.67, b: 0.8, a: 1}
+  - name: Volcano
+    lightColor: {r: 0.72, g: 0.74, b: 1, a: 1}
+    lightIntensity: 1
+    ambientColor: {r: 0.4, g: 0.41, b: 0.62, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

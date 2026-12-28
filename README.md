@@ -96,9 +96,9 @@ score.
 stars you add to your best, so going from one star to three earns 200 coins, but the first level cannot
 be farmed for an endless balance.
 
-**The table changes as you go.** The background theme swaps every 10 levels — a volcano island, then
-snowy mountains — and from level 11 the table itself shifts back to make room for a taller camera
-framing.
+**The table changes as you go.** The background theme swaps every 10 levels — a palace garden, snowy
+mountains, then a volcano island at night — and the scene lighting changes to match. From level 11 the
+table itself shifts to make room for a taller camera framing.
 
 <p align="center">
   <img src="docs/screenshots/win_screen.png" width="300" alt="Win screen">

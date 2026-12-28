@@ -12,6 +12,7 @@ namespace Game.UI
         [SerializeField] AspectRatioFitter aspectRatioFitter;
         [SerializeField] Texture[] backgrounds;
         [SerializeField, Min(1)] int levelsPerTheme = 10;
+        [SerializeField] ThemeLighting themeLighting;
 
         [Header("Background 3 table placement")]
         [SerializeField] Transform tableRoot;
@@ -79,6 +80,8 @@ namespace Game.UI
             appliedThemeIndex = themeIndex;
             backgroundImage.texture = selected;
             backgroundImage.uvRect = new Rect(0f, 0f, 1f, 1f);
+            if (themeLighting != null)
+                themeLighting.Apply(themeIndex);
 
             if (aspectRatioFitter != null && selected.height > 0)
                 aspectRatioFitter.aspectRatio = (float)selected.width / selected.height;
