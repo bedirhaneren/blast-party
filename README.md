@@ -264,6 +264,17 @@ Relevant player settings, already configured:
 - **Decompression fallback:** **on** — this matters, see below
 - **Exception support:** explicitly thrown only
 - **Managed stripping:** minimal
+- **WebGL template:** `BlastParty` — see below
+- **Name files as hashes:** on, so browsers never mix a cached file into a new build
+
+### The page around the game
+
+`Assets/WebGLTemplates/BlastParty/` holds the portrait page the game is played in, and Unity copies it
+into every build. Edit it there, not in `WebBuild/`, which the next build overwrites.
+
+- `index.html` frames the canvas at 9:19.5 on every device. It also turns on
+  `autoSyncPersistentDataPath`, **without which progress is lost on every page refresh**.
+- `_headers` holds the cache rules for Cloudflare Pages.
 
 > **Do not open `index.html` from disk.** WebGL will not run over `file://`. Use Unity's
 > *Build and Run*, or serve the folder over HTTP:
@@ -292,9 +303,9 @@ become `.br` — and *then* set the encoding headers.
 npx wrangler pages deploy WebBuild --project-name blastparty --branch main
 ```
 
-`WebBuild/_headers` sets long cache lifetimes for the build files and keeps `index.html` uncached, so
-a new deploy goes live immediately. **It has to be present inside the deployed folder** — keep a copy
-somewhere safe, because a clean rebuild into an empty directory will not recreate it.
+Build into an empty folder: with hashed names, files from earlier builds would otherwise pile up and be
+uploaded too. `_headers` comes from the template and caches the build files for a year while keeping
+`index.html` fresh, so a new deploy reaches returning players immediately.
 
 ---
 
