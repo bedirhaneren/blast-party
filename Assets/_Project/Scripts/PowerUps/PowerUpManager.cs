@@ -30,9 +30,10 @@ namespace Game.Gameplay
 
         public float ActiveTimeRemaining => ActiveTimedPowerUp == null
             ? 0f
-            : Mathf.Max(0f, activeUntil - Time.unscaledTime);
+            : Mathf.Max(0f, activeUntil - Time.time);
 
         Coroutine timedEffectRoutine;
+        // Game time, not unscaled: the countdown has to stop while a menu pauses the game.
         float activeUntil;
 
         void Awake()
@@ -181,7 +182,7 @@ namespace Game.Gameplay
             SelectedPowerUp = null;
             SpendCharge(powerUp);
             ActiveTimedPowerUp = powerUp;
-            activeUntil = Time.unscaledTime + Mathf.Max(0.1f, powerUp.duration);
+            activeUntil = Time.time + Mathf.Max(0.1f, powerUp.duration);
 
             if (ServiceLocator.TryGet<AudioManager>(out var audio))
                 audio.PlayPowerUpUse();
@@ -246,7 +247,7 @@ namespace Game.Gameplay
 
         IEnumerator TimedEffectRoutine()
         {
-            while (Time.unscaledTime < activeUntil)
+            while (Time.time < activeUntil)
                 yield return null;
 
             ActiveTimedPowerUp = null;
