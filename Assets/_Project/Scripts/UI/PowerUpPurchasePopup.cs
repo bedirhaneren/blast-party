@@ -11,7 +11,6 @@ namespace Game.UI
     /// <summary>Premium shared store popup shown from every empty power-up slot.</summary>
     public class PowerUpPurchasePopup : MonoBehaviour
     {
-        const int Price = 500;
         static PowerUpPurchasePopup instance;
 
         PowerUpManager manager;
@@ -93,7 +92,7 @@ namespace Game.UI
             var priceCoin = Image("Coin", popup.buyButton.transform, FindSprite("coin_icon"));
             Place(priceCoin.rectTransform, new Vector2(-125, 2), new Vector2(62, 62));
             priceCoin.preserveAspect = true;
-            Label("BuyText", popup.buyButton.transform, "500   BUY", 38,
+            Label("BuyText", popup.buyButton.transform, $"{PowerUpInventory.ChargePrice}   BUY", 38,
                   new Vector2(35, 3), new Vector2(330, 80));
             popup.buyButton.onClick.AddListener(popup.Buy);
 
@@ -146,7 +145,7 @@ namespace Game.UI
 
         void Buy()
         {
-            if (manager.TryPurchaseCharge(powerUp, Price)) { Hide(); return; }
+            if (manager.TryPurchaseCharge(powerUp)) { Hide(); return; }
             feedback.text = "NOT ENOUGH GOLD";
             Refresh();
         }
@@ -155,7 +154,7 @@ namespace Game.UI
         {
             int coins = ServiceLocator.TryGet<EconomyManager>(out var economy) ? economy.Coins : 0;
             balance.text = coins.ToString("N0");
-            buyButton.interactable = coins >= Price;
+            buyButton.interactable = PowerUpInventory.CanAffordCharge();
         }
 
         public void Hide()

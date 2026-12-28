@@ -132,6 +132,9 @@ Three power-ups unlock as you progress. Each is a ScriptableObject in
 | **Unlimited Shots** | Level 16 | Fire freely for a limited window — the shot counter stops mattering while it is active. |
 | **Missile Mayhem** | Level 22 | Instead of firing the cannon, you tap a target. Three rockets fan out from the cannon and converge on it, and the blast damages everything nearby. |
 
+Extra charges cost 500 coins each, from the **Shop** tab on the main menu or by tapping an empty slot
+during a level. A power-up goes on sale once you reach the level that unlocks it.
+
 ---
 
 ## How new things are introduced
@@ -338,7 +341,6 @@ On WebGL that path maps to browser **IndexedDB**, which means:
   investigation — not yet reproduced in the editor, and no recursion has been found in the level-load
   path. Building with `Exception support: Full With Stacktrace` turns the anonymous
   `wasm-function[…]` frames into real C# names and is the fastest way in.
-- The win screen's **Claim x2** rewarded-ad button is hidden and the menu's **Shop** tab does nothing
-  yet: no ad network or store is wired up behind either. `Ads/` and `Pooling/` are empty placeholder folders.
+- The win screen's **Claim x2** rewarded-ad button is hidden: no ad network is wired up behind it. `Ads/` and `Pooling/` are empty placeholder folders.
 - `PowerUpUnlockPopup` and the `Canvas/PowerUpUnlockPanel` object are unreferenced leftovers after
   the unlock banner was removed, and can be deleted.
