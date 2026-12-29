@@ -30,6 +30,7 @@ Built with Unity 6 and URP, shipped to the browser via WebGL.
 - [Building for the web](#building-for-the-web)
 - [Deploying to Cloudflare Pages](#deploying-to-cloudflare-pages)
 - [Asset budget](#asset-budget)
+- [Tests](#tests)
 - [Save data](#save-data)
 - [Known gaps](#known-gaps)
 
@@ -213,6 +214,7 @@ Assets/_Project/
 │   └── VFX/
 ├── Settings/            URP assets, build profiles
 ├── Shaders/
+├── Tests/               Save, progression, economy and star scoring tests
 └── Textures/
 ```
 
@@ -334,10 +336,20 @@ If the build starts creeping toward the limit, the next lever is KTX2/BasisU via
 
 ---
 
+## Tests
+
+**Window → General → Test Runner → PlayMode → Run All.** They save to a temporary folder, so your own
+progress is never touched.
+
+---
+
 ## Save data
 
 Progress is written as JSON through `Game.Core.SaveSystem` into `Application.persistentDataPath` —
 levels unlocked, levels completed, best stars per level, power-up charges, and the coin balance.
+
+A save that cannot be read is copied to `<name>.corrupt.json` and the game starts fresh instead of
+failing to launch.
 
 On WebGL that path maps to browser **IndexedDB**, which means:
 

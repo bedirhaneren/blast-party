@@ -20,12 +20,13 @@ namespace Game.Gameplay
         void Load()
         {
             var saveSystem = ServiceLocator.Get<SaveSystem>();
-            if (!saveSystem.TryLoad(SaveKey, out LevelProgressData data) || data == null)
-            {
+            if (!saveSystem.TryLoad(SaveKey, out LevelProgressData data))
                 data = new LevelProgressData();
-                data.levels.Add(new LevelProgressEntry { levelId = FirstLevelId, unlocked = true, completed = false, bestStars = 0 });
-            }
             Data = data;
+
+            // Without the first level open there is no way into the game at all.
+            if (!Data.levels.Any(l => l.levelId == FirstLevelId))
+                Data.levels.Add(new LevelProgressEntry { levelId = FirstLevelId, unlocked = true });
         }
 
         public void Save()
