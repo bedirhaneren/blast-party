@@ -35,7 +35,7 @@ namespace Game.UI
 
         void HandleWon(int stars)
         {
-            EnsureWinServices();
+            PlayerServices.EnsureRegistered();
             var currentLevel = levelLoader.CurrentLevel;
             var progression = ServiceLocator.Get<ProgressionManager>();
 
@@ -72,20 +72,6 @@ namespace Game.UI
                 loseScreen.Show(levelLoader.CurrentLevel != null ? levelLoader.CurrentLevel.levelId : 1);
             else
                 resultPopup.ShowLost();
-        }
-
-        static void EnsureWinServices()
-        {
-            // Bootstrap normally registers these. Gameplay is also run directly while testing,
-            // so create only the missing services at the moment the result flow needs them.
-            if (!ServiceLocator.TryGet<SaveSystem>(out _))
-                ServiceLocator.Register(new SaveSystem());
-
-            if (!ServiceLocator.TryGet<ProgressionManager>(out _))
-                new GameObject("ProgressionManager (Gameplay)").AddComponent<ProgressionManager>();
-
-            if (!ServiceLocator.TryGet<EconomyManager>(out _))
-                new GameObject("EconomyManager (Gameplay)").AddComponent<EconomyManager>();
         }
 
         public void LoadNextLevel()

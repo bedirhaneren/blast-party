@@ -12,7 +12,7 @@ namespace Game.UI
 
         void Awake()
         {
-            EnsureProgressionService();
+            PlayerServices.EnsureRegistered();
         }
 
         void Start()
@@ -61,17 +61,6 @@ namespace Game.UI
         public void OnHomePressed()
         {
             GameManager.EnsureExists().GoToMainMenu();
-        }
-
-        static void EnsureProgressionService()
-        {
-            // Bootstrap owns these in the normal flow. This keeps LevelSelect usable when the
-            // scene is opened directly in the editor or as an isolated Web build test.
-            if (!ServiceLocator.TryGet<SaveSystem>(out _))
-                ServiceLocator.Register(new SaveSystem());
-
-            if (!ServiceLocator.TryGet<ProgressionManager>(out _))
-                new GameObject("ProgressionManager (LevelSelect)").AddComponent<ProgressionManager>();
         }
     }
 }

@@ -171,8 +171,8 @@ Rather than a wall of text up front, the game introduces things when they first 
 **Architecture notes**
 
 - **Service locator** (`Game.Core.ServiceLocator`) holds the long-lived managers — save system,
-  progression, economy, audio. `Bootstrap` registers them; the gameplay scene creates any that are
-  missing so the scene can also be run directly while testing.
+  progression, economy, audio. `Bootstrap` registers them; the level select and gameplay scenes
+  create any that are missing (`PlayerServices`), so they can also be run directly while testing.
 - **Assembly definitions** split the code into `Game.Core`, `Game.Gameplay`, `Game.UI` and
   `Game.Editor`, which keeps compile times down and stops UI code leaking into gameplay.
 - **Events over polling.** Targets register with a `TargetRegistry`; the registry raises a change
