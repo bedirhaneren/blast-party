@@ -87,7 +87,8 @@ that stacks without a seam (`Assets/_Project/Art/UI/Roadmap/`), described by a `
 (`Assets/_Project/ScriptableObjects/Roadmap/`) that says where each level sits on it. A new map theme
 (space, winter, ...) is a new segment image plus a new theme asset added to `roadmapThemes` on the
 `LevelSelectController`; each theme covers its `segmentCount` segments and the last one repeats.
-Removing every theme brings back the old grid.
+Each theme also carries its own round level medallions (open and locked), so the buttons change
+with the map. The next level to play pulses gently. Removing every theme brings back the old grid.
 
 ---
 

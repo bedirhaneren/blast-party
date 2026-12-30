@@ -27,7 +27,7 @@ namespace Game.UI
         };
 
         [Tooltip("Level button size relative to the segment width.")]
-        [Range(0.05f, 0.5f)] public float buttonWidthFraction = 0.17f;
+        [Range(0.05f, 0.5f)] public float buttonWidthFraction = 0.2f;
 
         [Tooltip("Nudges each button from its slot, in fractions of the segment width. " +
                  "A small upward nudge makes the button sit on the pad instead of covering its rim.")]
@@ -39,6 +39,26 @@ namespace Game.UI
 
         [Tooltip("Optional dark fade drawn under the header so the title stays readable over busy art.")]
         public Sprite headerFade;
+
+        [Header("Level buttons")]
+        [Tooltip("Round medallion drawn for a level you can play. Leave empty to keep the plain cards.")]
+        public Sprite nodeUnlockedSprite;
+
+        [Tooltip("Medallion for a locked level, with its padlock painted in.")]
+        public Sprite nodeLockedSprite;
+
+        [Tooltip("Used only when there is no locked medallion: dims the open one instead.")]
+        public Color nodeLockedTint = new Color(0.45f, 0.42f, 0.55f, 1f);
+
+        public float nodeNumberSize = 96f;
+        public Color nodeNumberOutline = new Color(0.16f, 0.05f, 0.27f, 1f);
+
+        [Tooltip("Where the stars sit, in button units from its centre (the button is 240 across).")]
+        public float nodeStarsOffsetY = -108f;
+        public float nodeStarSize = 66f;
+        public float nodeStarSpacing = 62f;
+        public float nodeStarCurve = 10f;
+        public Color nodeStarEmpty = new Color(0.12f, 0.08f, 0.22f, 0.85f);
 
         public int SlotCount => slots != null ? slots.Length : 0;
 

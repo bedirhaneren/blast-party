@@ -29,6 +29,8 @@ namespace Game.UI
         RectTransform viewport;
         float laidOutWidth = -1f;
         int focusLevelIndex = -1;
+        bool focusLevelCompleted;
+        float nodeBaseScale = 1f;
 
         struct Segment
         {
@@ -58,6 +60,13 @@ namespace Game.UI
             // The web build resizes with the browser window; keep the map filling the width.
             if (viewport != null && segments.Count > 0 && !Mathf.Approximately(viewport.rect.width, laidOutWidth))
                 LayoutRoadmap(scrollToFocus: false);
+
+            // The next level to play breathes gently, so the eye finds it on a busy map.
+            if (focusLevelIndex >= 0 && focusLevelIndex < nodes.Count && !focusLevelCompleted)
+            {
+                float pulse = nodeBaseScale * (1f + 0.06f * Mathf.Sin(Time.unscaledTime * 3.2f));
+                nodes[focusLevelIndex].rect.localScale = new Vector3(pulse, pulse, 1f);
+            }
         }
 
         void BuildButtons()
@@ -87,6 +96,8 @@ namespace Game.UI
                 card.name = $"LevelButton_{level.levelId}";
 
                 bool unlocked = progression.IsUnlocked(level.levelId);
+                if (useRoadmap)
+                    card.ApplyRoadmapSkin(ThemeForLevel(placed));
                 var captured = level;
                 card.Bind(
                     level.levelId,
@@ -100,7 +111,10 @@ namespace Game.UI
                     AddNode((RectTransform)card.transform, placed);
                     // The map opens on the furthest level the player can reach.
                     if (unlocked)
+                    {
                         focusLevelIndex = placed;
+                        focusLevelCompleted = progression.IsCompleted(level.levelId);
+                    }
                 }
 
                 placed++;
@@ -138,6 +152,20 @@ namespace Game.UI
                 start += count;
             }
             return last;
+        }
+
+        /// <summary>The theme of the segment that the n-th level lands on.</summary>
+        RoadmapThemeSO ThemeForLevel(int levelIndex)
+        {
+            int segmentIndex = 0;
+            while (true)
+            {
+                var theme = ThemeForSegment(segmentIndex);
+                if (levelIndex < theme.SlotCount)
+                    return theme;
+                levelIndex -= theme.SlotCount;
+                segmentIndex++;
+            }
         }
 
         void PrepareRoadmap()
@@ -272,6 +300,7 @@ namespace Game.UI
                     bottoms[node.segment] + slot.y * height + theme.buttonOffset.y * width);
                 float scale = theme.buttonWidthFraction * width / ButtonAuthoredSize;
                 node.rect.localScale = new Vector3(scale, scale, 1f);
+                nodeBaseScale = scale;
             }
 
             if (scrollToFocus)
