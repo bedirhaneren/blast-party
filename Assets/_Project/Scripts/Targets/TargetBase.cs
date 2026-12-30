@@ -12,6 +12,7 @@ namespace Game.Gameplay
         public event Action<TargetBase> OnCleared;
 
         public bool IsCleared { get; private set; }
+        public Rigidbody Body { get; private set; }
 
         [SerializeField] float clearShrinkDuration = 0.12f;
 
@@ -86,6 +87,7 @@ namespace Game.Gameplay
 
         protected virtual void Start()
         {
+            Body = GetComponent<Rigidbody>();
             TargetRegistry.Instance?.Register(this);
         }
 

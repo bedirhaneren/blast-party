@@ -12,6 +12,7 @@ namespace Game.Gameplay
 
         readonly HashSet<TargetBase> activeTargets = new HashSet<TargetBase>();
 
+        public IReadOnlyCollection<TargetBase> ActiveTargets => activeTargets;
         public int RemainingCount => activeTargets.Count;
         public bool HasTargets { get; private set; }
 

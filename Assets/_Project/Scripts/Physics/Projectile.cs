@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Game.Core;
 
@@ -12,6 +13,13 @@ namespace Game.Gameplay
             Straight,
             Arc
         }
+
+        static readonly HashSet<Projectile> active = new HashSet<Projectile>();
+
+        /// <summary>Every ball currently in the scene.</summary>
+        public static IReadOnlyCollection<Projectile> Active => active;
+
+        public Rigidbody Body => rb;
 
         [SerializeField] MovementMode movementMode = MovementMode.Straight;
         [SerializeField] float lifetime = 8f;
@@ -69,6 +77,10 @@ namespace Game.Gameplay
             rb.useGravity = false;
             initialScale = transform.localScale;
         }
+
+        void OnEnable() => active.Add(this);
+
+        void OnDisable() => active.Remove(this);
 
         void Start()
         {

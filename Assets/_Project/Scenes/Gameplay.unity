@@ -15705,7 +15705,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 391ea4278952925498373b9eac1b08d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::Game.Gameplay.PhysicsLevelWatcher
-  checkInterval: 0.25
   sleepVelocityThreshold: 0.05
 --- !u!114 &1848317231
 MonoBehaviour:

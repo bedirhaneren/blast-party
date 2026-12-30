@@ -1,43 +1,34 @@
 using UnityEngine;
-using Game.Core;
 
 namespace Game.Gameplay
 {
-    public struct SceneSettledEvent { }
-
+    /// <summary>Tells whether anything on the table or in flight is still moving.</summary>
     public class PhysicsLevelWatcher : MonoBehaviour
     {
-        [SerializeField] float checkInterval = 0.25f;
         [SerializeField] float sleepVelocityThreshold = 0.05f;
-
-        float timer;
-        bool wasSettled = true;
-
-        void Update()
-        {
-            timer += Time.deltaTime;
-            if (timer < checkInterval) return;
-            timer = 0f;
-
-            bool settledNow = IsSceneSettled();
-            if (settledNow && !wasSettled)
-                EventBus.Publish(new SceneSettledEvent());
-
-            wasSettled = settledNow;
-        }
 
         public bool IsSceneSettled()
         {
-            var rigidbodies = FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
-            float thresholdSqr = sleepVelocityThreshold * sleepVelocityThreshold;
-
-            foreach (var rb in rigidbodies)
+            foreach (var projectile in Projectile.Active)
             {
-                if (!rb.isKinematic && rb.linearVelocity.sqrMagnitude > thresholdSqr)
-                    return false;
+                if (IsMoving(projectile.Body)) return false;
+            }
+
+            var registry = TargetRegistry.Instance;
+            if (registry == null) return true;
+
+            foreach (var target in registry.ActiveTargets)
+            {
+                if (IsMoving(target.Body)) return false;
             }
 
             return true;
+        }
+
+        bool IsMoving(Rigidbody body)
+        {
+            return body != null && !body.isKinematic &&
+                   body.linearVelocity.sqrMagnitude > sleepVelocityThreshold * sleepVelocityThreshold;
         }
     }
 }
