@@ -81,6 +81,14 @@ that unlocks them.
 | <img src="docs/screenshots/main_menu.png" width="300" alt="Main menu"> | <img src="docs/screenshots/levels.png" width="300" alt="Level select"> |
 | Coin balance, settings, and a Shop / Home / Soon navbar. | 25 levels with the stars earned on each. Locked levels stay greyed until the one before is cleared. |
 
+**The level select is a roadmap.** Levels sit on stone pads along a winding road that climbs upward,
+level 1 at the bottom, and the map opens on the furthest level you can play. The art is one segment
+that stacks without a seam (`Assets/_Project/Art/UI/Roadmap/`), described by a `RoadmapThemeSO`
+(`Assets/_Project/ScriptableObjects/Roadmap/`) that says where each level sits on it. A new map theme
+(space, winter, ...) is a new segment image plus a new theme asset added to `roadmapThemes` on the
+`LevelSelectController`; each theme covers its `segmentCount` segments and the last one repeats.
+Removing every theme brings back the old grid.
+
 ---
 
 ## Progression
